@@ -172,8 +172,35 @@
     font-style: italic;
   }
 </style>
+<style id="pw-gate-style">
+  #pw-gate{position:fixed;inset:0;z-index:9999;background:var(--bg,#fdfdfc);display:flex;align-items:center;justify-content:center;padding:24px;font-family:"Charter","Georgia","Iowan Old Style","Times New Roman",serif;}
+  #pw-gate .pw-box{max-width:360px;width:100%;text-align:center;}
+  #pw-gate h1{font-size:22px;margin:0 0 8px;color:var(--ink,#1a1a1a);letter-spacing:-0.01em;}
+  #pw-gate p{color:var(--muted,#5a5a5a);font-size:14px;line-height:1.55;margin:0 0 20px;}
+  #pw-gate form{display:flex;flex-direction:column;gap:10px;}
+  #pw-gate input{font-size:16px;padding:12px 14px;border:1px solid var(--line,#d8d8d8);border-radius:8px;background:#fff;color:var(--ink,#1a1a1a);font-family:inherit;}
+  #pw-gate input:focus{outline:none;border-color:var(--ink,#1a1a1a);}
+  #pw-gate button{font-size:15px;padding:12px 14px;border:none;border-radius:8px;background:var(--ink,#1a1a1a);color:#fff;cursor:pointer;font-family:inherit;}
+  #pw-gate button:hover{background:#000;}
+  #pw-gate .pw-error{color:#b00020;font-size:13px;min-height:18px;margin:4px 0 0;}
+  body:not(.unlocked){overflow:hidden;}
+  body:not(.unlocked) .container{display:none !important;}
+  body.unlocked #pw-gate{display:none;}
+</style>
 </head>
 <body>
+<div id="pw-gate" role="dialog" aria-modal="true" aria-label="Password required">
+  <div class="pw-box">
+    <h1>Enhanced Protocol</h1>
+    <p>This document is access-restricted. Enter the password to continue.</p>
+    <form id="pw-form" autocomplete="off">
+      <input id="pw-input" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password">
+      <button type="submit">Unlock</button>
+      <p class="pw-error" id="pw-error" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+
 <div class="container">
 
 <header class="masthead">
@@ -211,7 +238,7 @@ This document is a high-level overview of the Enhanced protocol. It is informati
 
 <p>Outside of stablecoins and the largest crypto assets, holders of onchain assets have few sustainable ways to earn yield. Lending markets depend on borrow demand that is structurally thin for most assets; automated market-making imposes impermanent loss that erodes the underlying; staking and emissions are inflationary and asset-specific.</p>
 
-<p>In traditional finance, the canonical way to make a held asset productive is to <strong>sell options against it</strong> and harvest the asset's volatility as premium income. A treasury holding gold writes calls; an endowment holding equities writes covered calls; a wealth manager runs structured-note overlays. Volatility is monetized, principal is preserved, and the yield is sourced from a real counterparty — the option buyer — rather than from inflation or subsidy.</p>
+<p>In traditional finance, the most common way to make a held asset productive is to <strong>sell OTM options against it</strong> and harvest the asset's volatility as premium income. A treasury holding gold writes calls; an endowment holding equities writes covered calls; a wealth manager runs structured-note overlays. Volatility is monetized, principal is preserved, and the yield is sourced from a real counterparty — the option buyer — rather than from inflation or subsidy.</p>
 
 <p>Enhanced implements that primitive on-chain, generalized to any asset for which a reliable price oracle exists and for which institutional market makers are willing to quote. The same primitive is exposed in two complementary ways:</p>
 
@@ -335,7 +362,7 @@ This document is a high-level overview of the Enhanced protocol. It is informati
 
 <p>Every option position in Enhanced originates from a request-for-quote auction. A market maker signs an EIP-712 <strong>Quote</strong> that fixes every economic term — asset, strike, expiry, price, quantity, direction, collateral, and an expiration on the quote itself. A taker (an institution, a sophisticated user, or a vault acting on behalf of depositors) reviews quotes from competing makers, picks one, and countersigns a matching <strong>Confirmation</strong> bound to the maker's signature. A backend operator relays the matched pair to the on-chain execution gateway, which verifies the signatures, opens an isolated margin vault for the taker, mints and sells the option to the maker, and routes the premium back — all in a single atomic transaction.</p>
 
-<p>Because every economic term is signed by the counterparty, the operator cannot front-run an order into a different price, quantity, or strike. Replay is prevented by single-use signed digests, and each quote carries a <code>validUntil</code> deadline so stale quotes expire automatically.</p>
+<p>Because every economic term is signed by the counterparty, the operator cannot front-run an order into a different price, quantity, or strike. Replay is prevented by single-use signed digests.</p>
 
 <h2>4. The Vault Interface: e.g. PAXG Vol Income Vault</h2>
 
@@ -367,7 +394,16 @@ This document is a high-level overview of the Enhanced protocol. It is informati
 
 <p>Toggling between modes takes effect at the next epoch settlement. Switching from income to compounding does not retroactively sweep an existing income balance — already-accrued income remains withdrawable.</p>
 
-<h3>4.4 User Flow Diagram</h3>
+<h3>4.4 Target Audience</h3>
+
+<p>The vault is deliberately <strong>not</strong> positioned as a product designed to "outperform buy-and-hold gold." That framing sets the wrong benchmark. Systematic premium income is a different return profile, suited to different audiences with different investment objectives. The two personas below illustrate who it is built for.</p>
+
+<ul>
+  <li><strong>Persona A — The gold believer growing wealth.</strong> An institution or individual who holds gold as a long-term store of wealth and wants to grow that wealth predictably. Gold has rallied significantly over the past two years. What if it mean-reverts and ranges for the next two? What if prices drift slightly lower over the coming year? Systematic premium income provides a cushion in flat-to-down and ranging markets, while the vault's conservative out-of-the-money strategy retains the large majority of any upside. That combination makes it a strong contender as a <strong>predictable wealth-growth product</strong> for someone who already intends to hold gold through the cycle.</li>
+  <li><strong>Persona B — The holder who wants income without timing the exit.</strong> A user who already holds gold but is unsure when to take profit or sell to generate cash. Gold pays no dividend and produces no income on its own; realizing any return requires correctly timing a sale. By toggling on <strong>income mode</strong>, the USDT premium generated each epoch becomes withdrawable roughly every two weeks. The holder harnesses volatility to earn a recurring income stream — <strong>without ever having to time the sale</strong> of the underlying.</li>
+</ul>
+
+<h3>4.5 User Flow Diagram</h3>
 
 <p>A depositor makes a single deposit of PAXG into the vault and then chooses how epoch premium is delivered. From that one deposit, two distinct flows branch — <strong>compounding</strong> (default) and <strong>income</strong> (optional) — both driven by the same rolling options epoch and reconciled at settlement.</p>
 
@@ -447,7 +483,7 @@ This document is a high-level overview of the Enhanced protocol. It is informati
 <p style="text-align:center;color:var(--muted);font-size:.85em;font-style:italic;margin-top:.4em;">Figure 1. Depositor flow — one PAXG deposit, then the two premium-delivery modes, reconciled at each epoch settlement.</p>
 </div>
 
-<h3>4.5 Comparison to TradFi Gold Covered-Call Products</h3>
+<h3>4.6 Comparison to TradFi Gold Covered-Call Products</h3>
 
 <p>The vault was reverse-engineered from every live gold covered-call ETF in traditional finance. The structural advantages of the onchain approach surface clearly side by side:</p>
 
@@ -468,7 +504,7 @@ This document is a high-level overview of the Enhanced protocol. It is informati
 
 <p><strong>A note on risk.</strong> This vault is not principal protected. If gold rises sharply through the strike during an epoch, depositors end the epoch holding fewer PAXG units than they started with. The dollar value of the position is typically still higher than at the start of the epoch — the premium plus gold appreciation up to the strike — so the practical effect is <strong>capped upside, not capital loss</strong>. But unit count can fluctuate.</p>
 
-<h3>4.6 Deposits and Withdrawals</h3>
+<h3>4.7 Deposits and Withdrawals</h3>
 
 <p>Deposits and withdrawals do not take effect immediately. Both enqueue the user and settle at the next epoch boundary, so all participants in an epoch share its outcome pro rata. Each user has principal tracked in explicit states — pending, active, and claimable — and the vault emits a typed event on every transition. Premiums earned during an epoch are credited to the user's record at settlement and may be claimed independently of principal.</p>
 
@@ -527,7 +563,7 @@ This document is a high-level overview of the Enhanced protocol. It is informati
 <thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
 <tbody>
 <tr><td>Oracle manipulation</td><td>Per-pricer locking period, disputer override window, deviation-band guard; settlement blocked until all relevant prices are past dispute.</td></tr>
-<tr><td>Signature replay</td><td>Single-use signed digests plus <code>validUntil</code> deadlines on quotes and custody releases.</td></tr>
+<tr><td>Signature replay</td><td>Single-use signed digests.</td></tr>
 <tr><td>Market-maker counterparty risk</td><td>Auctions restricted to whitelisted makers; per-counterparty custody release capped in basis points; outstanding custody blocks redeem/settle.</td></tr>
 <tr><td>Under-collateralization</td><td>Covered vaults require one unit of underlying per option; excess-collateral check re-verified after every action batch.</td></tr>
 <tr><td>Underlying repricing (e.g. LST depeg)</td><td>Physically-settled call payout rate capped at one unit of underlying per option.</td></tr>
@@ -551,9 +587,45 @@ This document is a high-level overview of the Enhanced protocol. It is informati
 </div>
 
 <footer class="colophon">
-  <p>End of Document. This litepaper describes work in progress and may change prior to deployment. For the full technical specification, see the Enhanced Whitepaper.</p>
+  <p>End of Document. This litepaper describes work in progress and may change prior to deployment. For the full technical specification, please refer to the protocols' open-sourced smart contracts that will be published before launch.</p>
 </footer>
 
 </div>
+
+<script id="pw-gate-script">
+(function(){
+  var HASH="740d13bba6c9c21069beb5fa398dd79f020eefc4a0e383eeab4998c22e6afe2d";
+  var KEY="paxg_lp_unlocked";
+  function unlock(){document.body.classList.add("unlocked");}
+  async function sha256(str){
+    var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0");}).join("");
+  }
+  try{ if(sessionStorage.getItem(KEY)==="1"){unlock();} }catch(e){}
+  document.addEventListener("DOMContentLoaded",function(){
+    var form=document.getElementById("pw-form");
+    var input=document.getElementById("pw-input");
+    var err=document.getElementById("pw-error");
+    if(input){input.focus();}
+    if(!form){return;}
+    form.addEventListener("submit",async function(e){
+      e.preventDefault();
+      err.textContent="";
+      var val=input.value||"";
+      var h;
+      try{ h=await sha256(val); }
+      catch(ex){ err.textContent="This page needs a secure (https) connection to unlock."; return; }
+      if(h===HASH){
+        try{sessionStorage.setItem(KEY,"1");}catch(ex){}
+        unlock();
+      }else{
+        err.textContent="Incorrect password.";
+        input.value="";
+        input.focus();
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>
