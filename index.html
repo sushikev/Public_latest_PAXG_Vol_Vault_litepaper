@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Enhanced Protocol — Litepaper</title>
+<script>(function(){try{var s=localStorage.getItem("theme");
+document.documentElement.setAttribute("data-theme",
+  s||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
+}catch(e){}})();</script>
 <style>
   :root {
     --ink: #1a1a1a;
@@ -11,9 +15,23 @@
     --line: #d8d8d8;
     --bg: #fdfdfc;
     --code-bg: #f4f4f2;
+    --surface: #fff;
+    color-scheme: light;
+  }
+  html[data-theme="dark"] {
+    --ink: #e8e8e4;
+    --muted: #9a9a95;
+    --line: #34343a;
+    --bg: #16161a;
+    --code-bg: #23232b;
+    --surface: #1d1d24;
+    color-scheme: dark;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+    transition: background-color .25s ease, color .25s ease;
+  }
   body {
     font-family: "Charter", "Georgia", "Iowan Old Style", "Times New Roman", serif;
     font-size: 17px;
@@ -103,7 +121,7 @@
   }
   th {
     font-weight: 600;
-    background: #f7f7f5;
+    background: var(--code-bg);
     font-size: 14.5px;
     letter-spacing: 0.01em;
   }
@@ -171,6 +189,46 @@
     margin: -14px 0 22px;
     font-style: italic;
   }
+
+  /* Theme toggle */
+  #theme-toggle {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 10000;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color .25s ease, border-color .25s ease, color .25s ease;
+  }
+  #theme-toggle:hover { border-color: var(--muted); }
+  #theme-toggle svg { width: 18px; height: 18px; display: block; }
+  #theme-toggle .icon-sun { display: none; }
+  #theme-toggle .icon-moon { display: block; }
+  html[data-theme="dark"] #theme-toggle .icon-sun { display: block; }
+  html[data-theme="dark"] #theme-toggle .icon-moon { display: none; }
+
+  /* Re-tint hardcoded inline-SVG colors in dark mode by value */
+  html[data-theme="dark"] svg [fill="#ffffff"] { fill: var(--bg); }
+  html[data-theme="dark"] svg [fill="#1a1a1a"] { fill: var(--ink); }
+  html[data-theme="dark"] svg [stroke="#1a1a1a"] { stroke: var(--ink); }
+  html[data-theme="dark"] svg [fill="#5a5a5a"] { fill: var(--muted); }
+  html[data-theme="dark"] svg [stroke="#5a5a5a"] { stroke: var(--muted); }
+  html[data-theme="dark"] svg [fill="#f4f4f2"] { fill: var(--code-bg); }
+  html[data-theme="dark"] svg [fill="#f7f7f5"] { fill: var(--code-bg); }
+  html[data-theme="dark"] svg [stroke="#c8c8c8"] { stroke: var(--line); }
+
+  @media print {
+    #theme-toggle { display: none !important; }
+  }
 </style>
 <style id="pw-gate-style">
   #pw-gate{position:fixed;inset:0;z-index:9999;background:var(--bg,#fdfdfc);display:flex;align-items:center;justify-content:center;padding:24px;font-family:"Charter","Georgia","Iowan Old Style","Times New Roman",serif;}
@@ -178,10 +236,10 @@
   #pw-gate h1{font-size:22px;margin:0 0 8px;color:var(--ink,#1a1a1a);letter-spacing:-0.01em;}
   #pw-gate p{color:var(--muted,#5a5a5a);font-size:14px;line-height:1.55;margin:0 0 20px;}
   #pw-gate form{display:flex;flex-direction:column;gap:10px;}
-  #pw-gate input{font-size:16px;padding:12px 14px;border:1px solid var(--line,#d8d8d8);border-radius:8px;background:#fff;color:var(--ink,#1a1a1a);font-family:inherit;}
+  #pw-gate input{font-size:16px;padding:12px 14px;border:1px solid var(--line,#d8d8d8);border-radius:8px;background:var(--surface,#fff);color:var(--ink,#1a1a1a);font-family:inherit;}
   #pw-gate input:focus{outline:none;border-color:var(--ink,#1a1a1a);}
-  #pw-gate button{font-size:15px;padding:12px 14px;border:none;border-radius:8px;background:var(--ink,#1a1a1a);color:#fff;cursor:pointer;font-family:inherit;}
-  #pw-gate button:hover{background:#000;}
+  #pw-gate button{font-size:15px;padding:12px 14px;border:none;border-radius:8px;background:var(--ink,#1a1a1a);color:var(--bg,#fff);cursor:pointer;font-family:inherit;}
+  #pw-gate button:hover{opacity:.88;}
   #pw-gate .pw-error{color:#b00020;font-size:13px;min-height:18px;margin:4px 0 0;}
   body:not(.unlocked){overflow:hidden;}
   body:not(.unlocked) .container{display:none !important;}
@@ -189,6 +247,15 @@
 </style>
 </head>
 <body>
+<button id="theme-toggle" type="button" aria-pressed="false" title="Switch to dark mode" aria-label="Toggle dark mode">
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="4"></circle>
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+  </svg>
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+  </svg>
+</button>
 <div id="pw-gate" role="dialog" aria-modal="true" aria-label="Password required">
   <div class="pw-box">
     <h1>Enhanced Protocol</h1>
@@ -625,6 +692,38 @@ This document is a high-level overview of the Enhanced protocol. It is informati
       }
     });
   });
+})();
+</script>
+<script id="theme-toggle-script">
+(function(){
+  var root=document.documentElement;
+  var btn=document.getElementById("theme-toggle");
+  function sync(){
+    var dark=root.getAttribute("data-theme")==="dark";
+    if(!btn){return;}
+    btn.setAttribute("aria-pressed",dark?"true":"false");
+    btn.title=dark?"Switch to light mode":"Switch to dark mode";
+  }
+  sync();
+  if(btn){
+    btn.addEventListener("click",function(){
+      var next=root.getAttribute("data-theme")==="dark"?"light":"dark";
+      root.setAttribute("data-theme",next);
+      try{localStorage.setItem("theme",next);}catch(e){}
+      sync();
+    });
+  }
+  // Follow the OS only when the user hasn't made an explicit choice.
+  var mq=matchMedia("(prefers-color-scheme:dark)");
+  var onChange=function(e){
+    var stored;
+    try{stored=localStorage.getItem("theme");}catch(err){stored=null;}
+    if(stored){return;}
+    root.setAttribute("data-theme",e.matches?"dark":"light");
+    sync();
+  };
+  if(mq.addEventListener){mq.addEventListener("change",onChange);}
+  else if(mq.addListener){mq.addListener(onChange);}
 })();
 </script>
 </body>
