@@ -607,7 +607,7 @@ This document is a high-level overview of the Enhanced protocol. It is informati
 
 <h2>8. Market Makers and Counterparties</h2>
 
-<p>The integrity of an RFQ auction depends on the quality of its counterparties. Enhanced therefore operates a <strong>permissioned market-maker set</strong>: only named, vetted, top-tier institutional market makers are admitted to quote against vaults or against direct RFQ users. Admission is by signed onboarding, and each market maker quotes under a unique signing key tied to its entry in the <code>trustedMakers</code> registry. Spoofing and impersonation are infeasible because every quote is signature-bound and every digest is single-use (§3).</p>
+<p>The integrity of an RFQ auction depends on the quality of its counterparties. Enhanced therefore operates a <strong>permissioned market-maker set</strong>: only named, vetted, top-tier institutional market makers are admitted to quote against vaults or against direct RFQ users. Admission is by signed onboarding and gated by a <strong>48-hour timelock</strong> (§9), and each market maker quotes under a unique signing key tied to its entry in the <code>trustedMakers</code> registry. Spoofing and impersonation are infeasible because every quote is signature-bound and every digest is single-use (§3).</p>
 
 <p>In the early operating phases, <strong>training wheels are on</strong>: the active maker roster is intentionally small and conservatively vetted, with capacity caps per vault and tight participation controls. The roster will expand gradually as the protocol matures and as additional liquidity partners complete onboarding and risk review. Users may inquire about the current participating market-maker set through Enhanced Labs; the identities of admitted makers are not concealed.</p>
 
@@ -622,6 +622,7 @@ This document is a high-level overview of the Enhanced protocol. It is informati
 <ul>
   <li><strong>Disabled high-risk paths.</strong> OTC trading and flash-loan physical redemption — both available in some option-protocol designs — are intentionally turned off in Enhanced.</li>
   <li><strong>Single settlement authority.</strong> Controller operators are permanently disabled, leaving the manager as the only settlement caller.</li>
+  <li><strong>Timelocked market-maker admission.</strong> Adding a market maker to the whitelist is subject to a mandatory <strong>48-hour timelock</strong>: the owner schedules an addition, and the new maker can only be activated after the delay elapses. This gives depositors and observers advance, on-chain notice of any change to the counterparty set and a window to react before a new maker can quote.</li>
   <li><strong>Reentrancy and upgrade safety.</strong> Fund-moving entrypoints are reentrancy-guarded; upgrades are UUPS and owner-gated.</li>
 </ul>
 
@@ -632,7 +633,7 @@ This document is a high-level overview of the Enhanced protocol. It is informati
 <tbody>
 <tr><td>Oracle manipulation</td><td>Per-pricer locking period, disputer override window, deviation-band guard; settlement blocked until all relevant prices are past dispute.</td></tr>
 <tr><td>Signature replay</td><td>Single-use signed digests.</td></tr>
-<tr><td>Market-maker counterparty risk</td><td>Auctions restricted to whitelisted makers; per-counterparty custody release capped in basis points; outstanding custody blocks redeem/settle.</td></tr>
+<tr><td>Market-maker counterparty risk</td><td>Auctions restricted to whitelisted makers; new makers admitted only through a 48-hour timelock; per-counterparty custody release capped in basis points; outstanding custody blocks redeem/settle.</td></tr>
 <tr><td>Under-collateralization</td><td>Covered vaults require one unit of underlying per option; excess-collateral check re-verified after every action batch.</td></tr>
 <tr><td>Underlying repricing (e.g. LST depeg)</td><td>Physically-settled call payout rate capped at one unit of underlying per option.</td></tr>
 <tr><td>Operational error or abuse</td><td>Owner pause, operator emergency pause, system partial / full pause, phased capacity caps.</td></tr>
