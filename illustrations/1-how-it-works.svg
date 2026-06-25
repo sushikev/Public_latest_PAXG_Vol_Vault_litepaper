@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560" font-family="'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#9a9a95"/>
+    </marker>
+    <filter id="card-sh" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="7" flood-color="#1a1a1a" flood-opacity="0.07"/>
+    </filter>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3b75c"/>
+      <stop offset="1" stop-color="#bb8528"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1120" height="560" fill="#fdfdfc"/>
+
+  <!-- Title -->
+  <text x="60" y="58" font-size="30" font-weight="700" fill="#1a1a1a" letter-spacing="-0.3">How the vault works</text>
+  <text x="60" y="90" font-size="17" fill="#6b6b6b">A biweekly income loop that puts your gold to work — automatically.</text>
+  <line x1="60" y1="110" x2="1060" y2="110" stroke="#e4e4e1" stroke-width="1.2"/>
+
+  <!-- ===== Cards ===== -->
+  <!-- Card geometry: width 230, height 232, y=150; x = 60,310,560,810 -->
+
+  <!-- Card 1: Deposit -->
+  <g>
+    <rect x="60" y="150" width="230" height="232" rx="14" fill="#ffffff" stroke="#e4e4e1" stroke-width="1.4" filter="url(#card-sh)"/>
+    <circle cx="92" cy="184" r="15" fill="url(#gold)"/>
+    <text x="92" y="190" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+    <!-- icon: gold coin dropping into vault -->
+    <g transform="translate(175,238)">
+      <circle cx="0" cy="-14" r="20" fill="url(#gold)"/>
+      <text x="0" y="-9" font-size="15" font-weight="700" fill="#7a5410" text-anchor="middle">Au</text>
+      <path d="M-26,18 H26 V34 H-26 Z" fill="#f7f7f5" stroke="#cfcfca" stroke-width="1.4"/>
+      <path d="M0,6 V16 M-7,9 L0,17 L7,9" fill="none" stroke="#bb8528" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="175" y="320" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="middle">Deposit PAXG</text>
+    <text x="175" y="348" font-size="13.5" fill="#6b6b6b" text-anchor="middle">Your tokenized gold,</text>
+    <text x="175" y="366" font-size="13.5" fill="#6b6b6b" text-anchor="middle">into the vault.</text>
+  </g>
+
+  <!-- Card 2: Covered call -->
+  <g>
+    <rect x="310" y="150" width="230" height="232" rx="14" fill="#ffffff" stroke="#e4e4e1" stroke-width="1.4" filter="url(#card-sh)"/>
+    <circle cx="342" cy="184" r="15" fill="url(#gold)"/>
+    <text x="342" y="190" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+    <!-- icon: contract document -->
+    <g transform="translate(425,212)">
+      <rect x="-26" y="-12" width="44" height="56" rx="4" fill="#f7f7f5" stroke="#cfcfca" stroke-width="1.5"/>
+      <path d="M18,-12 v14 h14" fill="#ffffff" stroke="#cfcfca" stroke-width="1.5"/>
+      <line x1="-18" y1="6" x2="22" y2="6" stroke="#bb8528" stroke-width="2"/>
+      <line x1="-18" y1="18" x2="22" y2="18" stroke="#c9c9c4" stroke-width="2"/>
+      <line x1="-18" y1="30" x2="8" y2="30" stroke="#c9c9c4" stroke-width="2"/>
+    </g>
+    <text x="425" y="306" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="middle">Vault writes</text>
+    <text x="425" y="328" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="middle">a covered call</text>
+    <text x="425" y="356" font-size="13.5" fill="#6b6b6b" text-anchor="middle">103–107% strike · 14-day epoch</text>
+  </g>
+
+  <!-- Card 3: Auction -->
+  <g>
+    <rect x="560" y="150" width="230" height="232" rx="14" fill="#ffffff" stroke="#e4e4e1" stroke-width="1.4" filter="url(#card-sh)"/>
+    <circle cx="592" cy="184" r="15" fill="url(#gold)"/>
+    <text x="592" y="190" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+    <!-- icon: competing bid bars -->
+    <g transform="translate(675,250)">
+      <rect x="-34" y="-18" width="18" height="18" rx="2" fill="#e7e7e3"/>
+      <rect x="-10" y="-34" width="18" height="34" rx="2" fill="#cdd7cf"/>
+      <rect x="14" y="-50" width="18" height="50" rx="2" fill="#2f7d5b"/>
+      <line x1="-40" y1="0" x2="40" y2="0" stroke="#cfcfca" stroke-width="1.5"/>
+    </g>
+    <text x="675" y="306" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="middle">Makers compete</text>
+    <text x="675" y="334" font-size="13.5" fill="#6b6b6b" text-anchor="middle">An RFQ auction picks</text>
+    <text x="675" y="352" font-size="13.5" fill="#6b6b6b" text-anchor="middle">the best price.</text>
+  </g>
+
+  <!-- Card 4: Premium -->
+  <g>
+    <rect x="810" y="150" width="230" height="232" rx="14" fill="#ffffff" stroke="#e4e4e1" stroke-width="1.4" filter="url(#card-sh)"/>
+    <circle cx="842" cy="184" r="15" fill="url(#gold)"/>
+    <text x="842" y="190" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+    <!-- icon: USDT coin + upfront sparkle -->
+    <g transform="translate(925,238)">
+      <circle cx="0" cy="-16" r="22" fill="#2f7d5b"/>
+      <text x="0" y="-10" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">USDT</text>
+      <path d="M-28,16 h56 M-22,28 h44" stroke="#cfcfca" stroke-width="0" />
+      <path d="M0,10 V22 M-7,13 L0,9 L7,13" fill="none" stroke="#2f7d5b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="925" y="320" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="middle">Premium paid upfront</text>
+    <text x="925" y="348" font-size="13.5" fill="#6b6b6b" text-anchor="middle">USDT credited to you</text>
+    <text x="925" y="366" font-size="13.5" fill="#6b6b6b" text-anchor="middle">immediately.</text>
+  </g>
+
+  <!-- Arrows between cards (vertical center y=266) -->
+  <path d="M294,266 H306" stroke="#9a9a95" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M544,266 H556" stroke="#9a9a95" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M794,266 H806" stroke="#9a9a95" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Return loop -->
+  <path d="M925,388 L925,452 Q925,470 907,470 L193,470 Q175,470 175,452 L175,394"
+        fill="none" stroke="#bb8528" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round" marker-end="url(#arr)"/>
+  <rect x="408" y="456" width="304" height="28" rx="14" fill="#f6ecd6"/>
+  <text x="560" y="475" font-size="13.5" font-weight="600" fill="#8a6118" text-anchor="middle">Every 14 days, the position rolls into a new epoch</text>
+
+  <!-- footnote -->
+  <text x="60" y="524" font-size="12.5" fill="#9a9a95" font-style="italic">Source: §4.2 How It Works — Enhanced Protocol Litepaper</text>
+</svg>

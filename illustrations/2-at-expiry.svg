@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="600" viewBox="0 0 1120 600" font-family="'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <filter id="card-sh2" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="7" flood-color="#1a1a1a" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="600" fill="#fdfdfc"/>
+
+  <!-- Title -->
+  <text x="60" y="58" font-size="30" font-weight="700" fill="#1a1a1a" letter-spacing="-0.3">What happens at expiry</text>
+  <text x="60" y="90" font-size="17" fill="#6b6b6b">Two outcomes — full gold exposure, upside capped at the strike, and the premium is yours either way.</text>
+  <line x1="60" y1="110" x2="1060" y2="110" stroke="#e4e4e1" stroke-width="1.2"/>
+
+  <!-- ===== Card A: below strike ===== -->
+  <rect x="60" y="140" width="480" height="412" rx="14" fill="#ffffff" stroke="#e4e4e1" stroke-width="1.4" filter="url(#card-sh2)"/>
+  <path d="M60,192 V154 Q60,140 74,140 H526 Q540,140 540,154 V192 Z" fill="#e8f1ec"/>
+  <line x1="60" y1="192" x2="540" y2="192" stroke="#cfe0d6" stroke-width="1.2"/>
+  <text x="84" y="174" font-size="18" font-weight="700" fill="#235c44">Gold stays at or below the strike</text>
+
+  <!-- mini chart A -->
+  <g>
+    <line x1="120" y1="346" x2="480" y2="346" stroke="#d8d8d4" stroke-width="1.4"/>
+    <line x1="120" y1="252" x2="480" y2="252" stroke="#b89b3c" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <text x="480" y="246" font-size="12" fill="#8a6118" text-anchor="end">strike</text>
+    <polyline points="120,300 180,310 240,296 300,314 360,302 420,316 480,306"
+              fill="none" stroke="#235c44" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="120" y="246" font-size="12" fill="#6b6b6b">gold price</text>
+  </g>
+
+  <text x="84" y="392" font-size="16.5" font-weight="700" fill="#1a1a1a">The option expires worthless.</text>
+
+  <!-- checklist A -->
+  <g transform="translate(84,420)">
+    <circle cx="11" cy="11" r="11" fill="#2f7d5b"/>
+    <path d="M6,11 L10,15 L16,7" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="32" y="16" font-size="15.5" fill="#1a1a1a">Keep <tspan font-weight="700">all</tspan> of your gold</text>
+  </g>
+  <g transform="translate(84,460)">
+    <circle cx="11" cy="11" r="11" fill="#2f7d5b"/>
+    <path d="M6,11 L10,15 L16,7" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="32" y="16" font-size="15.5" fill="#1a1a1a">Keep the <tspan font-weight="700">full premium</tspan></text>
+  </g>
+
+  <!-- ===== Card B: above strike ===== -->
+  <rect x="580" y="140" width="480" height="412" rx="14" fill="#ffffff" stroke="#e4e4e1" stroke-width="1.4" filter="url(#card-sh2)"/>
+  <path d="M580,192 V154 Q580,140 594,140 H1046 Q1060,140 1060,154 V192 Z" fill="#f6ecd6"/>
+  <line x1="580" y1="192" x2="1060" y2="192" stroke="#e6d3a3" stroke-width="1.2"/>
+  <text x="604" y="174" font-size="18" font-weight="700" fill="#8a6118">Gold rises above the strike</text>
+
+  <!-- mini chart B -->
+  <g>
+    <line x1="640" y1="346" x2="1000" y2="346" stroke="#d8d8d4" stroke-width="1.4"/>
+    <line x1="640" y1="288" x2="1000" y2="288" stroke="#b89b3c" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <text x="648" y="282" font-size="12" fill="#8a6118">strike</text>
+    <!-- capped region above strike -->
+    <polygon points="820,288 880,268 940,256 1000,246 1000,288" fill="#ecd9a8" opacity="0.7"/>
+    <text x="944" y="278" font-size="11.5" font-weight="600" fill="#8a6118" text-anchor="middle">capped</text>
+    <polyline points="640,338 700,330 760,318 820,288 880,268 940,256 1000,246"
+              fill="none" stroke="#bb8528" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="640" y="332" font-size="12" fill="#6b6b6b">gold price</text>
+  </g>
+
+  <text x="604" y="392" font-size="16.5" font-weight="700" fill="#1a1a1a">Only the difference is settled.</text>
+
+  <!-- checklist B -->
+  <g transform="translate(604,420)">
+    <circle cx="11" cy="11" r="11" fill="#2f7d5b"/>
+    <path d="M6,11 L10,15 L16,7" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="32" y="16" font-size="15.5" fill="#1a1a1a">Keep the <tspan font-weight="700">majority</tspan> of your gold</text>
+  </g>
+  <g transform="translate(604,460)">
+    <circle cx="11" cy="11" r="11" fill="#2f7d5b"/>
+    <path d="M6,11 L10,15 L16,7" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="32" y="16" font-size="15.5" fill="#1a1a1a">Deposit still worth <tspan font-weight="700">more than at start</tspan></text>
+  </g>
+  <rect x="604" y="498" width="380" height="32" rx="16" fill="#f6ecd6"/>
+  <text x="624" y="519" font-size="13.5" font-weight="700" fill="#8a6118">Capped upside — never a capital loss</text>
+
+  <!-- footnote -->
+  <text x="60" y="582" font-size="12.5" fill="#9a9a95" font-style="italic">Source: §4.2 How It Works — Enhanced Protocol Litepaper</text>
+</svg>

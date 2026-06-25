@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="3" stdDeviation="8" flood-color="#1a1a1a" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3b75c"/><stop offset="1" stop-color="#bb8528"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="760" fill="#fdfdfc"/>
+
+  <!-- Header -->
+  <circle cx="100" cy="96" r="40" fill="url(#gold)" filter="url(#sh)"/>
+  <text x="100" y="110" font-size="40" font-weight="800" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="164" y="80" font-size="15" font-weight="700" letter-spacing="2" fill="#b8893a">STEP 3 OF 5</text>
+  <text x="163" y="120" font-size="34" font-weight="800" fill="#1a1a1a" letter-spacing="-0.4">Choose how you're paid</text>
+  <rect x="956" y="90" width="32" height="7" rx="3.5" fill="#e0e0db"/>
+  <rect x="996" y="90" width="32" height="7" rx="3.5" fill="#e0e0db"/>
+  <rect x="1036" y="90" width="32" height="7" rx="3.5" fill="#bb8528"/>
+  <rect x="1076" y="90" width="32" height="7" rx="3.5" fill="#e0e0db"/>
+  <rect x="1116" y="90" width="32" height="7" rx="3.5" fill="#e0e0db"/>
+  <line x1="64" y1="166" x2="1136" y2="166" stroke="#e4e4e1" stroke-width="1.4"/>
+
+  <!-- Lead -->
+  <text x="72" y="226" font-size="21" font-weight="700" fill="#1a1a1a">Two delivery modes — toggle anytime.</text>
+  <text x="72" y="262" font-size="16.5" fill="#5a5a5a">Decide how each epoch's premium reaches you. It's a per-user setting with no lock-in; the change applies from the next epoch.</text>
+
+  <!-- Two mode cards -->
+  <!-- Compounding -->
+  <rect x="72" y="296" width="520" height="338" rx="16" fill="#ffffff" stroke="#e4e4e1" stroke-width="1.4" filter="url(#sh)"/>
+  <path d="M72,348 V312 Q72,296 88,296 H576 Q592,296 592,312 V348 Z" fill="#f6ecd6"/>
+  <line x1="72" y1="348" x2="592" y2="348" stroke="#e6d3a3" stroke-width="1.2"/>
+  <text x="100" y="331" font-size="20" font-weight="700" fill="#8a6118">Compounding</text>
+  <rect x="478" y="312" width="92" height="26" rx="13" fill="#bb8528"/>
+  <text x="524" y="329" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">DEFAULT</text>
+  <!-- icon -->
+  <g transform="translate(120,402)">
+    <polyline points="-18,16 -4,2 6,10 22,-12" fill="none" stroke="#8a6118" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M10,-12 H22 V0" fill="none" stroke="#8a6118" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="166" y="400" font-size="17.5" font-weight="700" fill="#1a1a1a">Grow your gold automatically</text>
+  <text x="100" y="448" font-size="15.5" fill="#5a5a5a">Premium (USDT) is auto-swapped to PAXG</text>
+  <text x="100" y="472" font-size="15.5" fill="#5a5a5a">and added to your principal each epoch.</text>
+  <text x="100" y="496" font-size="15.5" fill="#5a5a5a">Yield re-deploys into gold — your position</text>
+  <text x="100" y="520" font-size="15.5" fill="#5a5a5a">compounds quietly over time.</text>
+  <rect x="100" y="556" width="464" height="44" rx="10" fill="#faf3e4"/>
+  <text x="124" y="583" font-size="14.5" font-weight="700" fill="#8a6118">Best for: patient, hands-off wealth growth</text>
+
+  <!-- Income -->
+  <rect x="616" y="296" width="520" height="338" rx="16" fill="#ffffff" stroke="#e4e4e1" stroke-width="1.4" filter="url(#sh)"/>
+  <path d="M616,348 V312 Q616,296 632,296 H1120 Q1136,296 1136,312 V348 Z" fill="#e8f1ec"/>
+  <line x1="616" y1="348" x2="1136" y2="348" stroke="#cfe0d6" stroke-width="1.2"/>
+  <text x="644" y="331" font-size="20" font-weight="700" fill="#235c44">Income</text>
+  <rect x="1020" y="312" width="96" height="26" rx="13" fill="#2f7d5b"/>
+  <text x="1068" y="329" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">OPTIONAL</text>
+  <!-- icon wallet -->
+  <g transform="translate(666,398)">
+    <rect x="-20" y="-12" width="44" height="32" rx="5" fill="none" stroke="#235c44" stroke-width="3"/>
+    <circle cx="16" cy="4" r="4.5" fill="#235c44"/>
+    <path d="M-20,-4 H10 V-12" fill="none" stroke="#235c44" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+  <text x="710" y="400" font-size="17.5" font-weight="700" fill="#1a1a1a">Take a recurring cash stream</text>
+  <text x="644" y="448" font-size="15.5" fill="#5a5a5a">Premium (USDT) accrues to a separate</text>
+  <text x="644" y="472" font-size="15.5" fill="#5a5a5a">balance you can withdraw anytime — no</text>
+  <text x="644" y="496" font-size="15.5" fill="#5a5a5a">lock, no queue. Your PAXG principal keeps</text>
+  <text x="644" y="520" font-size="15.5" fill="#5a5a5a">writing options the whole time.</text>
+  <rect x="644" y="556" width="464" height="44" rx="10" fill="#eef5f1"/>
+  <text x="668" y="583" font-size="14.5" font-weight="700" fill="#235c44">Best for: income without timing a sale</text>
+
+  <!-- Footer -->
+  <line x1="64" y1="694" x2="1136" y2="694" stroke="#e4e4e1" stroke-width="1.2"/>
+  <text x="72" y="724" font-size="13.5" font-weight="700" fill="#6b6b6b">PAXG Vol Income Vault</text>
+  <text x="1128" y="724" font-size="13" font-style="italic" fill="#9a9a95" text-anchor="end">Your end-to-end journey · §4.2–4.7</text>
+</svg>

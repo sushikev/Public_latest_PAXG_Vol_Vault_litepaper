@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="3" stdDeviation="8" flood-color="#1a1a1a" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3b75c"/><stop offset="1" stop-color="#bb8528"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="760" fill="#fdfdfc"/>
+
+  <!-- Header -->
+  <circle cx="100" cy="96" r="40" fill="url(#gold)" filter="url(#sh)"/>
+  <text x="100" y="110" font-size="40" font-weight="800" fill="#ffffff" text-anchor="middle">4</text>
+  <text x="164" y="80" font-size="15" font-weight="700" letter-spacing="2" fill="#b8893a">STEP 4 OF 5</text>
+  <text x="163" y="120" font-size="34" font-weight="800" fill="#1a1a1a" letter-spacing="-0.4">Settle, then roll into the next epoch</text>
+  <rect x="956" y="90" width="32" height="7" rx="3.5" fill="#e0e0db"/>
+  <rect x="996" y="90" width="32" height="7" rx="3.5" fill="#e0e0db"/>
+  <rect x="1036" y="90" width="32" height="7" rx="3.5" fill="#e0e0db"/>
+  <rect x="1076" y="90" width="32" height="7" rx="3.5" fill="#bb8528"/>
+  <rect x="1116" y="90" width="32" height="7" rx="3.5" fill="#e0e0db"/>
+  <line x1="64" y1="166" x2="1136" y2="166" stroke="#e4e4e1" stroke-width="1.4"/>
+
+  <!-- Lead -->
+  <text x="72" y="226" font-size="21" font-weight="700" fill="#1a1a1a">You hold real gold — and earn a premium as yield on top.</text>
+  <text x="72" y="262" font-size="16.5" fill="#5a5a5a">Your position rides gold's price, with the upside capped at the strike. The premium is income you keep either way.</text>
+
+  <!-- Outcome A: below strike -->
+  <rect x="72" y="290" width="1064" height="118" rx="14" fill="#eef5f1" stroke="#cfe0d6" stroke-width="1.3"/>
+  <circle cx="128" cy="349" r="22" fill="#2f7d5b"/>
+  <path d="M118,349 L126,357 L139,341" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="176" y="338" font-size="18.5" font-weight="700" fill="#235c44">Gold is flat, ranging, or lower</text>
+  <text x="176" y="368" font-size="15.5" fill="#1a1a1a">The option expires worthless — you keep <tspan font-weight="700">all your gold</tspan> and the <tspan font-weight="700">full premium</tspan>.</text>
+  <text x="176" y="390" font-size="15.5" fill="#5a5a5a">That premium is yield that cushions flat and softer markets.</text>
+
+  <!-- Outcome B: above strike -->
+  <rect x="72" y="424" width="1064" height="118" rx="14" fill="#faf3e4" stroke="#e6d3a3" stroke-width="1.3"/>
+  <circle cx="128" cy="483" r="22" fill="#bb8528"/>
+  <path d="M120,489 L128,477 L136,489 M128,477 V493" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="176" y="472" font-size="18.5" font-weight="700" fill="#8a6118">Gold rises above the strike</text>
+  <text x="176" y="502" font-size="15.5" fill="#1a1a1a">You keep the <tspan font-weight="700">majority of your gold</tspan> plus the full premium. Gains above the</text>
+  <text x="176" y="524" font-size="15.5" fill="#1a1a1a">strike are <tspan font-weight="700">capped</tspan> — that cap is the trade-off for collecting steady yield.</text>
+
+  <!-- Roll -->
+  <g transform="translate(600,604)">
+    <rect x="-430" y="-30" width="860" height="60" rx="30" fill="#1a1a1a"/>
+    <g transform="translate(-382,0)">
+      <path d="M-12,-2 A13,13 0 1 1 -8,9" fill="none" stroke="#e3b75c" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-12,-9 V-2 H-5" fill="none" stroke="#e3b75c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="6" y="6" font-size="16.5" font-weight="700" fill="#ffffff" text-anchor="middle">The position then rolls into a new 14-day epoch — and the cycle repeats.</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="64" y1="694" x2="1136" y2="694" stroke="#e4e4e1" stroke-width="1.2"/>
+  <text x="72" y="724" font-size="13.5" font-weight="700" fill="#6b6b6b">PAXG Vol Income Vault</text>
+  <text x="1128" y="724" font-size="13" font-style="italic" fill="#9a9a95" text-anchor="end">Your end-to-end journey · §4.2–4.7</text>
+</svg>
