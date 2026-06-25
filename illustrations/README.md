@@ -4,18 +4,19 @@ A simple, professionally designed series explaining how the PAXG Vol Income Vaul
 works for a depositor. Drawn from the litepaper sections noted on each figure and
 styled to match the document (editorial palette, gold + green accents).
 
-## 4-step end-to-end journey (primary)
+## 5-step end-to-end journey (primary)
 
-The depositor journey from end to end, merged into four sequential steps. Use the
+The depositor journey from end to end, merged into five sequential steps. Use the
 slides as a carousel/deck, or the poster as a single one-pager.
 
 | File | Step | Source |
 |------|------|--------|
-| `step-1-deposit.png` | 1 — Deposit your gold | §4.2 |
+| `step-1-deposit.png` | 1 — Deposit your gold (queues; starts at next epoch) | §4.2, §4.7 |
 | `step-2-premium.png` | 2 — The vault earns you a premium (covered call → auction → USDT upfront) | §4.2 |
 | `step-3-mode.png` | 3 — Choose how you're paid (compounding vs. income) | §4.3 |
-| `step-4-settle.png` | 4 — Settle, then roll into the next epoch | §4.2, §4.5 |
-| `journey-4-steps.png` | All four steps in one combined poster | §4.2–4.5 |
+| `step-4-settle.png` | 4 — Settle, then roll into the next epoch (full gold exposure, capped upside) | §4.2, §4.5 |
+| `step-5-withdraw.png` | 5 — Withdraw whenever you like (claimable after the current epoch) | §4.7 |
+| `journey-5-steps.png` | All five steps in one combined poster | §4.2–4.7 |
 
 ## Topic illustrations
 
