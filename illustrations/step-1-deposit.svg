@@ -37,10 +37,14 @@
     <text x="98" y="485" fill="#1a1a1a">A simple on-chain vault built around PAXG</text>
   </g>
 
-  <!-- callout -->
-  <rect x="72" y="540" width="560" height="64" rx="12" fill="#f6ecd6"/>
-  <text x="96" y="569" font-size="15.5" font-weight="700" fill="#8a6118">What you bring: tokenized gold (PAXG).</text>
-  <text x="96" y="591" font-size="15" fill="#7a5d24">What you do next: nothing — the vault takes it from here.</text>
+  <!-- timing callout -->
+  <rect x="72" y="534" width="612" height="72" rx="12" fill="#f6ecd6"/>
+  <g transform="translate(110,570)">
+    <circle cx="0" cy="0" r="17" fill="none" stroke="#bb8528" stroke-width="2.6"/>
+    <path d="M0,-9 V1 L8,7" fill="none" stroke="#bb8528" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="146" y="566" font-size="15.5" font-weight="700" fill="#8a6118">Deposits don't take effect immediately.</text>
+  <text x="146" y="589" font-size="15" fill="#7a5d24">Your gold is queued and starts earning at the start of the next 14-day epoch.</text>
 
   <!-- Right visual: coin into vault -->
   <g transform="translate(905,420)">
