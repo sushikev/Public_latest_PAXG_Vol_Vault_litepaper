@@ -25,7 +25,7 @@
   <line x1="64" y1="166" x2="1136" y2="166" stroke="#e4e4e1" stroke-width="1.4"/>
 
   <!-- Body: left text -->
-  <text x="72" y="244" font-size="21" font-weight="700" fill="#1a1a1a">Your gold goes to work — every 14 days.</text>
+  <text x="72" y="244" font-size="21" font-weight="700" fill="#1a1a1a">Your PAXG goes to work — every 14 days.</text>
   <text x="72" y="288" font-size="16.5" fill="#5a5a5a">The vault writes a European covered call on your PAXG at a</text>
   <text x="72" y="314" font-size="16.5" fill="#5a5a5a">103–107% strike. Institutional market makers compete in an</text>
   <text x="72" y="340" font-size="16.5" fill="#5a5a5a">auction (RFQ), and the winning premium is credited to you</text>

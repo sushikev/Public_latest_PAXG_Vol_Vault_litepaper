@@ -16,7 +16,7 @@
 
   <!-- Title -->
   <text x="60" y="58" font-size="30" font-weight="700" fill="#1a1a1a" letter-spacing="-0.3">How the vault works</text>
-  <text x="60" y="90" font-size="17" fill="#6b6b6b">A biweekly income loop that puts your gold to work — automatically.</text>
+  <text x="60" y="90" font-size="17" fill="#6b6b6b">A biweekly income loop that puts your PAXG to work — automatically.</text>
   <line x1="60" y1="110" x2="1060" y2="110" stroke="#e4e4e1" stroke-width="1.2"/>
 
   <!-- ===== Cards ===== -->
@@ -30,12 +30,12 @@
     <!-- icon: gold coin dropping into vault -->
     <g transform="translate(175,238)">
       <circle cx="0" cy="-14" r="20" fill="url(#gold)"/>
-      <text x="0" y="-9" font-size="15" font-weight="700" fill="#7a5410" text-anchor="middle">Au</text>
+      <text x="0" y="-10" font-size="10" font-weight="700" fill="#7a5410" text-anchor="middle">PAXG</text>
       <path d="M-26,18 H26 V34 H-26 Z" fill="#f7f7f5" stroke="#cfcfca" stroke-width="1.4"/>
       <path d="M0,6 V16 M-7,9 L0,17 L7,9" fill="none" stroke="#bb8528" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     <text x="175" y="320" font-size="17" font-weight="700" fill="#1a1a1a" text-anchor="middle">Deposit PAXG</text>
-    <text x="175" y="348" font-size="13.5" fill="#6b6b6b" text-anchor="middle">Your tokenized gold,</text>
+    <text x="175" y="348" font-size="13.5" fill="#6b6b6b" text-anchor="middle">Your PAXG,</text>
     <text x="175" y="366" font-size="13.5" fill="#6b6b6b" text-anchor="middle">into the vault.</text>
   </g>
 

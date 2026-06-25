@@ -43,7 +43,7 @@
   </g>
   <text x="186" y="438" font-size="16" font-weight="700" fill="#8a6118">Your position grows</text>
   <text x="186" y="462" font-size="16" font-weight="700" fill="#8a6118">automatically</text>
-  <text x="120" y="498" font-size="13.5" fill="#7a5d24">Yield is re-deployed into gold, epoch after epoch.</text>
+  <text x="120" y="498" font-size="13.5" fill="#7a5d24">Yield is re-deployed into PAXG, epoch after epoch.</text>
 
   <!-- ===== Card B: Income ===== -->
   <rect x="580" y="140" width="480" height="412" rx="14" fill="#ffffff" stroke="#e4e4e1" stroke-width="1.4" filter="url(#card-sh3)"/>
