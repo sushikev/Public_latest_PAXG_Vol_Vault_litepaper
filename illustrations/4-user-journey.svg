@@ -79,7 +79,7 @@
 
   <!-- Settlement box -->
   <rect x="110" y="734" width="900" height="66" rx="10" fill="#f4f4f2" stroke="#1a1a1a" stroke-width="1.3"/>
-  <text x="560" y="758" font-size="14">At expiry — below strike: keep your gold + the full premium. Above strike: settle only</text>
+  <text x="560" y="758" font-size="14">At expiry — below strike: keep your PAXG + the full premium. Above strike: settle only</text>
   <text x="560" y="778" font-size="14">the difference and keep the majority (still worth more than at start), then roll the next epoch.</text>
 
   </g>

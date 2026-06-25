@@ -38,10 +38,10 @@
     <polyline points="-18,16 -4,2 6,10 22,-12" fill="none" stroke="#8a6118" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M10,-12 H22 V0" fill="none" stroke="#8a6118" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <text x="166" y="400" font-size="17.5" font-weight="700" fill="#1a1a1a">Grow your gold automatically</text>
+  <text x="166" y="400" font-size="17.5" font-weight="700" fill="#1a1a1a">Grow your PAXG automatically</text>
   <text x="100" y="448" font-size="15.5" fill="#5a5a5a">Premium (USDT) is auto-swapped to PAXG</text>
   <text x="100" y="472" font-size="15.5" fill="#5a5a5a">and added to your principal each epoch.</text>
-  <text x="100" y="496" font-size="15.5" fill="#5a5a5a">Yield re-deploys into gold — your position</text>
+  <text x="100" y="496" font-size="15.5" fill="#5a5a5a">Yield re-deploys into PAXG — your position</text>
   <text x="100" y="520" font-size="15.5" fill="#5a5a5a">compounds quietly over time.</text>
   <rect x="100" y="556" width="464" height="44" rx="10" fill="#faf3e4"/>
   <text x="124" y="583" font-size="14.5" font-weight="700" fill="#8a6118">Best for: patient, hands-off wealth growth</text>

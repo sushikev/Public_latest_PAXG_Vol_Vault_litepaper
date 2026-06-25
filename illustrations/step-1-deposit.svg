@@ -13,7 +13,7 @@
   <circle cx="100" cy="96" r="40" fill="url(#gold)" filter="url(#sh)"/>
   <text x="100" y="110" font-size="40" font-weight="800" fill="#ffffff" text-anchor="middle">1</text>
   <text x="164" y="80" font-size="15" font-weight="700" letter-spacing="2" fill="#b8893a">STEP 1 OF 5</text>
-  <text x="163" y="120" font-size="34" font-weight="800" fill="#1a1a1a" letter-spacing="-0.4">Deposit your gold</text>
+  <text x="163" y="120" font-size="34" font-weight="800" fill="#1a1a1a" letter-spacing="-0.4">Deposit your PAXG</text>
   <!-- progress -->
   <rect x="956" y="90" width="32" height="7" rx="3.5" fill="#bb8528"/>
   <rect x="996" y="90" width="32" height="7" rx="3.5" fill="#e0e0db"/>
@@ -24,8 +24,8 @@
 
   <!-- Body: left text -->
   <text x="72" y="244" font-size="21" font-weight="700" fill="#1a1a1a">It starts with a single deposit.</text>
-  <text x="72" y="288" font-size="16.5" fill="#5a5a5a">You move your tokenized gold — PAXG — into the vault. That is the</text>
-  <text x="72" y="314" font-size="16.5" fill="#5a5a5a">only action required to begin. From there, the vault works on your</text>
+  <text x="72" y="288" font-size="16.5" fill="#5a5a5a">You move your PAXG into the vault. That is the only</text>
+  <text x="72" y="314" font-size="16.5" fill="#5a5a5a">action required to begin. From there, the vault works on your</text>
   <text x="72" y="340" font-size="16.5" fill="#5a5a5a">behalf automatically, epoch after epoch.</text>
 
   <!-- bullets -->
@@ -33,7 +33,7 @@
     <circle cx="80" cy="396" r="5" fill="#bb8528"/>
     <text x="98" y="401" fill="#1a1a1a">One deposit — <tspan font-weight="700">no active management</tspan> on your part</text>
     <circle cx="80" cy="438" r="5" fill="#bb8528"/>
-    <text x="98" y="443" fill="#1a1a1a">Your gold stays yours — the principal is <tspan font-weight="700">never sold</tspan></text>
+    <text x="98" y="443" fill="#1a1a1a">Your PAXG stays yours — the principal is <tspan font-weight="700">never sold</tspan></text>
     <circle cx="80" cy="480" r="5" fill="#bb8528"/>
     <text x="98" y="485" fill="#1a1a1a">A simple on-chain vault built around PAXG</text>
   </g>
@@ -45,7 +45,7 @@
     <path d="M0,-9 V1 L8,7" fill="none" stroke="#bb8528" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <text x="146" y="566" font-size="15.5" font-weight="700" fill="#8a6118">Deposits don't take effect immediately.</text>
-  <text x="146" y="589" font-size="15" fill="#7a5d24">Your gold is queued and starts earning at the start of the next 14-day epoch.</text>
+  <text x="146" y="589" font-size="15" fill="#7a5d24">Your PAXG is queued and starts earning at the start of the next 14-day epoch.</text>
 
   <!-- Right visual: coin into vault -->
   <g transform="translate(905,420)">
@@ -61,7 +61,7 @@
     <!-- coin dropping in -->
     <circle cx="0" cy="-92" r="48" fill="url(#gold)" filter="url(#sh)"/>
     <circle cx="0" cy="-92" r="38" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.55"/>
-    <text x="0" y="-82" font-size="30" font-weight="800" fill="#7a5410" text-anchor="middle">Au</text>
+    <text x="0" y="-84" font-size="22" font-weight="800" fill="#7a5410" text-anchor="middle">PAXG</text>
     <path d="M0,-40 V-22 M-9,-31 L0,-22 L9,-31" fill="none" stroke="#bb8528" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 

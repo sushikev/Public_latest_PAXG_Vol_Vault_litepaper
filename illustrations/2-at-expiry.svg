@@ -9,14 +9,14 @@
 
   <!-- Title -->
   <text x="60" y="58" font-size="30" font-weight="700" fill="#1a1a1a" letter-spacing="-0.3">What happens at expiry</text>
-  <text x="60" y="90" font-size="17" fill="#6b6b6b">Two outcomes — full gold exposure, upside capped at the strike, and the premium is yours either way.</text>
+  <text x="60" y="90" font-size="17" fill="#6b6b6b">Two outcomes — full PAXG exposure, upside capped at the strike, and the premium is yours either way.</text>
   <line x1="60" y1="110" x2="1060" y2="110" stroke="#e4e4e1" stroke-width="1.2"/>
 
   <!-- ===== Card A: below strike ===== -->
   <rect x="60" y="140" width="480" height="412" rx="14" fill="#ffffff" stroke="#e4e4e1" stroke-width="1.4" filter="url(#card-sh2)"/>
   <path d="M60,192 V154 Q60,140 74,140 H526 Q540,140 540,154 V192 Z" fill="#e8f1ec"/>
   <line x1="60" y1="192" x2="540" y2="192" stroke="#cfe0d6" stroke-width="1.2"/>
-  <text x="84" y="174" font-size="18" font-weight="700" fill="#235c44">Gold stays at or below the strike</text>
+  <text x="84" y="174" font-size="18" font-weight="700" fill="#235c44">PAXG stays at or below the strike</text>
 
   <!-- mini chart A -->
   <g>
@@ -25,7 +25,7 @@
     <text x="480" y="246" font-size="12" fill="#8a6118" text-anchor="end">strike</text>
     <polyline points="120,300 180,310 240,296 300,314 360,302 420,316 480,306"
               fill="none" stroke="#235c44" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-    <text x="120" y="246" font-size="12" fill="#6b6b6b">gold price</text>
+    <text x="120" y="246" font-size="12" fill="#6b6b6b">PAXG price</text>
   </g>
 
   <text x="84" y="392" font-size="16.5" font-weight="700" fill="#1a1a1a">The option expires worthless.</text>
@@ -34,7 +34,7 @@
   <g transform="translate(84,420)">
     <circle cx="11" cy="11" r="11" fill="#2f7d5b"/>
     <path d="M6,11 L10,15 L16,7" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="32" y="16" font-size="15.5" fill="#1a1a1a">Keep <tspan font-weight="700">all</tspan> of your gold</text>
+    <text x="32" y="16" font-size="15.5" fill="#1a1a1a">Keep <tspan font-weight="700">all</tspan> of your PAXG</text>
   </g>
   <g transform="translate(84,460)">
     <circle cx="11" cy="11" r="11" fill="#2f7d5b"/>
@@ -46,7 +46,7 @@
   <rect x="580" y="140" width="480" height="412" rx="14" fill="#ffffff" stroke="#e4e4e1" stroke-width="1.4" filter="url(#card-sh2)"/>
   <path d="M580,192 V154 Q580,140 594,140 H1046 Q1060,140 1060,154 V192 Z" fill="#f6ecd6"/>
   <line x1="580" y1="192" x2="1060" y2="192" stroke="#e6d3a3" stroke-width="1.2"/>
-  <text x="604" y="174" font-size="18" font-weight="700" fill="#8a6118">Gold rises above the strike</text>
+  <text x="604" y="174" font-size="18" font-weight="700" fill="#8a6118">PAXG rises above the strike</text>
 
   <!-- mini chart B -->
   <g>
@@ -58,7 +58,7 @@
     <text x="944" y="278" font-size="11.5" font-weight="600" fill="#8a6118" text-anchor="middle">capped</text>
     <polyline points="640,338 700,330 760,318 820,288 880,268 940,256 1000,246"
               fill="none" stroke="#bb8528" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-    <text x="640" y="332" font-size="12" fill="#6b6b6b">gold price</text>
+    <text x="640" y="332" font-size="12" fill="#6b6b6b">PAXG price</text>
   </g>
 
   <text x="604" y="392" font-size="16.5" font-weight="700" fill="#1a1a1a">Only the difference is settled.</text>
@@ -67,7 +67,7 @@
   <g transform="translate(604,420)">
     <circle cx="11" cy="11" r="11" fill="#2f7d5b"/>
     <path d="M6,11 L10,15 L16,7" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="32" y="16" font-size="15.5" fill="#1a1a1a">Keep the <tspan font-weight="700">majority</tspan> of your gold</text>
+    <text x="32" y="16" font-size="15.5" fill="#1a1a1a">Keep the <tspan font-weight="700">majority</tspan> of your PAXG</text>
   </g>
   <g transform="translate(604,460)">
     <circle cx="11" cy="11" r="11" fill="#2f7d5b"/>
