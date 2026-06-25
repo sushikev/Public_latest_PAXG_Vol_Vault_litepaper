@@ -93,8 +93,8 @@
   <rect x="215" y="1284" width="820" height="58" rx="10" fill="#faf3e4" stroke="#e6d3a3" stroke-width="1.1"/>
   <circle cx="249" cy="1313" r="15" fill="#bb8528"/>
   <path d="M243,1318 L249,1307 L255,1318 M249,1307 V1321" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="280" y="1308" font-size="14.5" fill="#1a1a1a"><tspan font-weight="700">Above strike:</tspan> keep the majority of your PAXG plus the premium; upside past the strike is capped.</text>
-  <text x="280" y="1330" font-size="13" fill="#5a5a5a">Full exposure to PAXG; only gains past the strike are given up — then it rolls into a new 14-day epoch.</text>
+  <text x="280" y="1308" font-size="14.5" fill="#1a1a1a"><tspan font-weight="700">Above strike:</tspan> captured the price upside up to the strike price, plus premium earned.</text>
+  <text x="280" y="1330" font-size="13" fill="#5a5a5a">Settlement may reduce your PAXG units, but total dollar value will still be higher than beginning of epoch.</text>
 
   <!-- ============ STEP 5 ============ -->
   <line x1="146" y1="1560" x2="175" y2="1560" stroke="#e6d3a3" stroke-width="2.5"/>
