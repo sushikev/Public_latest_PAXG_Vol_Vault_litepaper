@@ -441,7 +441,7 @@ This document is a high-level overview of the Enhanced protocol. It is informati
 
 <h3>4.2 How It Works</h3>
 
-<p>The vault writes <strong>European-style covered call options on deposited PAXG at a 103–107% OTM strike</strong> on a <strong>biweekly (14-day) epoch</strong>. Institutional market makers compete via auction to buy these options, and the winning premium is credited to depositors upfront.</p>
+<p>The vault writes <strong>European-style covered call options on deposited PAXG at a low-delta 103–107% OTM strike</strong> on a <strong>biweekly (14-day) epoch</strong>. Institutional market makers compete via auction to buy these options, and the winning premium is credited to depositors upfront.</p>
 
 <p><strong>AI-powered strike and size selection.</strong> While the epoch duration is fixed at a biweekly cadence, the strike and option size are <em>not</em> statically dialed in. For each epoch the vault employs an <strong>AI-powered system that aggregates market insights, signals, and price action</strong> to find the most optimal strike price and size within the OTM band. The goal is simple: <strong>keep as much gold as possible in the strategy</strong> — maximizing the premium captured while minimizing the units settled away above the strike — which makes the vault materially more dynamic than fixed-strike TradFi alternatives. The depositor sees none of this complexity: it surfaces as <strong>AI-powered smart structured outcomes and payouts, in a single click</strong>.</p>
 
