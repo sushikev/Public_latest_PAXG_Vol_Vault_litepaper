@@ -46,7 +46,7 @@
   <text x="215" y="510" font-size="24" font-weight="800" fill="#1a1a1a">The vault earns you a premium</text>
   <text x="215" y="548" font-size="16" fill="#5a5a5a">Every 14 days the vault writes a covered call at a 103–107% strike.</text>
   <text x="215" y="572" font-size="16" fill="#5a5a5a">Market makers compete in an auction; the winning premium is paid</text>
-  <text x="215" y="596" font-size="16" fill="#5a5a5a">to you upfront, in USDT.</text>
+  <text x="215" y="596" font-size="16" fill="#5a5a5a">to you upfront, in USDC.</text>
   <!-- mini flow strip -->
   <g>
     <rect x="215" y="622" width="248" height="48" rx="10" fill="#f7f7f5" stroke="#e0e0db" stroke-width="1.2"/>
@@ -59,7 +59,7 @@
     <path d="M749,646 H773" stroke="#b3b3ad" stroke-width="2" marker-end="url(#arr)"/>
     <rect x="779" y="622" width="248" height="48" rx="10" fill="#e8f1ec" stroke="#cfe0d6" stroke-width="1.2"/>
     <text x="903" y="643" font-size="14" font-weight="700" fill="#235c44" text-anchor="middle">Premium upfront</text>
-    <text x="903" y="660" font-size="12" fill="#2d5a45" text-anchor="middle">credited in USDT</text>
+    <text x="903" y="660" font-size="12" fill="#2d5a45" text-anchor="middle">credited in USDC</text>
   </g>
 
   <!-- ============ STEP 3 ============ -->
@@ -117,7 +117,7 @@
     <text x="903" y="1604" font-size="14" font-weight="700" fill="#235c44" text-anchor="middle">Claim your funds</text>
     <text x="903" y="1621" font-size="12" fill="#2d5a45" text-anchor="middle">PAXG to your wallet</text>
   </g>
-  <text x="215" y="1672" font-size="13.5" fill="#5a5a5a">Income-mode premium (USDT) is withdrawable anytime — no waiting for the epoch to end.</text>
+  <text x="215" y="1672" font-size="13.5" fill="#5a5a5a">Income-mode premium (USDC) is withdrawable anytime — no waiting for the epoch to end.</text>
 
   <!-- Footer -->
   <text x="60" y="1728" font-size="12.5" fill="#9a9a95" font-style="italic">Source: §4.2 How It Works · §4.3 Compounding and Income Modes · §4.5 User Flow Diagram · §4.7 Deposits and Withdrawals — Enhanced Protocol Litepaper</text>

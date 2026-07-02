@@ -39,7 +39,7 @@
     <path d="M10,-12 H22 V0" fill="none" stroke="#8a6118" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <text x="166" y="400" font-size="17.5" font-weight="700" fill="#1a1a1a">Grow your PAXG automatically</text>
-  <text x="100" y="448" font-size="15.5" fill="#5a5a5a">Premium (USDT) is auto-swapped to PAXG</text>
+  <text x="100" y="448" font-size="15.5" fill="#5a5a5a">Premium (USDC) is auto-swapped to PAXG</text>
   <text x="100" y="472" font-size="15.5" fill="#5a5a5a">and added to your principal each epoch.</text>
   <text x="100" y="496" font-size="15.5" fill="#5a5a5a">Yield re-deploys into PAXG — your position</text>
   <text x="100" y="520" font-size="15.5" fill="#5a5a5a">compounds quietly over time.</text>
@@ -60,7 +60,7 @@
     <path d="M-20,-4 H10 V-12" fill="none" stroke="#235c44" stroke-width="3" stroke-linejoin="round"/>
   </g>
   <text x="710" y="400" font-size="17.5" font-weight="700" fill="#1a1a1a">Take a recurring cash stream</text>
-  <text x="644" y="448" font-size="15.5" fill="#5a5a5a">Premium (USDT) accrues to a separate</text>
+  <text x="644" y="448" font-size="15.5" fill="#5a5a5a">Premium (USDC) accrues to a separate</text>
   <text x="644" y="472" font-size="15.5" fill="#5a5a5a">balance you can withdraw anytime — no</text>
   <text x="644" y="496" font-size="15.5" fill="#5a5a5a">lock, no queue. Your PAXG principal keeps</text>
   <text x="644" y="520" font-size="15.5" fill="#5a5a5a">writing options the whole time.</text>

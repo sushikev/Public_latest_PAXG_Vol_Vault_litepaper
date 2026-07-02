@@ -29,7 +29,7 @@
   <text x="72" y="288" font-size="16.5" fill="#5a5a5a">The vault writes a European covered call on your PAXG at a</text>
   <text x="72" y="314" font-size="16.5" fill="#5a5a5a">103–107% strike. Institutional market makers compete in an</text>
   <text x="72" y="340" font-size="16.5" fill="#5a5a5a">auction (RFQ), and the winning premium is credited to you</text>
-  <text x="72" y="366" font-size="16.5" fill="#5a5a5a">upfront — in USDT.</text>
+  <text x="72" y="366" font-size="16.5" fill="#5a5a5a">upfront — in USDC.</text>
 
   <g font-size="16">
     <circle cx="80" cy="426" r="5" fill="#bb8528"/>
@@ -58,7 +58,7 @@
     <!-- chip 3 (premium) -->
     <rect x="724" y="434" width="400" height="84" rx="14" fill="#e8f1ec" stroke="#cfe0d6" stroke-width="1.4" filter="url(#sh)"/>
     <circle cx="772" cy="476" r="22" fill="#2f7d5b"/>
-    <text x="772" y="481" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">USDT</text>
+    <text x="772" y="481" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">USDC</text>
     <text x="952" y="470" font-size="17" font-weight="700" fill="#235c44" text-anchor="middle">Premium paid upfront</text>
     <text x="952" y="494" font-size="14" fill="#2d5a45" text-anchor="middle">credited to you immediately</text>
   </g>

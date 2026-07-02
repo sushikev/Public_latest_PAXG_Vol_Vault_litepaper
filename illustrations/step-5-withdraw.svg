@@ -36,7 +36,7 @@
     <circle cx="80" cy="438" r="5" fill="#bb8528"/>
     <text x="98" y="443" fill="#1a1a1a">Principal (PAXG) is claimable <tspan font-weight="700">after the current epoch settles</tspan></text>
     <circle cx="80" cy="480" r="5" fill="#bb8528"/>
-    <text x="98" y="485" fill="#1a1a1a">Income-mode premium (USDT) is withdrawable <tspan font-weight="700">anytime</tspan>, no waiting</text>
+    <text x="98" y="485" fill="#1a1a1a">Income-mode premium (USDC) is withdrawable <tspan font-weight="700">anytime</tspan>, no waiting</text>
   </g>
 
   <rect x="72" y="534" width="612" height="72" rx="12" fill="#e8f1ec"/>

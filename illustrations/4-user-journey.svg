@@ -32,7 +32,7 @@
   <path d="M560,262 V282" stroke="#9a9a95" stroke-width="1.8" marker-end="url(#arr4)"/>
 
   <rect x="350" y="286" width="420" height="56" rx="10" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.4" filter="url(#card-sh4)"/>
-  <text x="560" y="310" font-size="15.5">Market maker pays the premium in USDT</text>
+  <text x="560" y="310" font-size="15.5">Market maker pays the premium in USDC</text>
   <text x="560" y="330" font-size="13" fill="#6b6b6b">credited upfront</text>
   <path d="M560,342 V354" stroke="#9a9a95" stroke-width="1.8" marker-end="url(#arr4)"/>
 

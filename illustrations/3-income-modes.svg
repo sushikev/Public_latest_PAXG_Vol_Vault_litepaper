@@ -26,7 +26,7 @@
   <!-- steps A -->
   <g text-anchor="middle">
     <rect x="96" y="210" width="408" height="42" rx="10" fill="#f7f7f5" stroke="#e0e0db" stroke-width="1.2"/>
-    <text x="300" y="237" font-size="15" fill="#1a1a1a">Premium earned in <tspan font-weight="700">USDT</tspan></text>
+    <text x="300" y="237" font-size="15" fill="#1a1a1a">Premium earned in <tspan font-weight="700">USDC</tspan></text>
     <path d="M300,252 V266" stroke="#b3b3ad" stroke-width="1.8" marker-end="url(#arr3)"/>
     <rect x="96" y="270" width="408" height="42" rx="10" fill="#f7f7f5" stroke="#e0e0db" stroke-width="1.2"/>
     <text x="300" y="297" font-size="15" fill="#1a1a1a">Auto-swapped to <tspan font-weight="700">PAXG</tspan></text>
@@ -56,7 +56,7 @@
   <!-- steps B -->
   <g text-anchor="middle">
     <rect x="616" y="210" width="408" height="42" rx="10" fill="#f7f7f5" stroke="#e0e0db" stroke-width="1.2"/>
-    <text x="820" y="237" font-size="15" fill="#1a1a1a">Premium earned in <tspan font-weight="700">USDT</tspan></text>
+    <text x="820" y="237" font-size="15" fill="#1a1a1a">Premium earned in <tspan font-weight="700">USDC</tspan></text>
     <path d="M820,252 V266" stroke="#b3b3ad" stroke-width="1.8" marker-end="url(#arr3)"/>
     <rect x="616" y="270" width="408" height="42" rx="10" fill="#f7f7f5" stroke="#e0e0db" stroke-width="1.2"/>
     <text x="820" y="297" font-size="15" fill="#1a1a1a">Credited to a separate balance</text>
