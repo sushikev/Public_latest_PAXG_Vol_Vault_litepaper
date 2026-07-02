@@ -12,7 +12,7 @@ slides as a carousel/deck, or the poster as a single one-pager.
 | File | Step | Source |
 |------|------|--------|
 | `step-1-deposit.png` | 1 — Deposit your PAXG (queues; starts at next epoch) | §4.2, §4.7 |
-| `step-2-premium.png` | 2 — The vault earns you a premium (covered call → auction → USDT upfront) | §4.2 |
+| `step-2-premium.png` | 2 — The vault earns you a premium (covered call → auction → USDC upfront) | §4.2 |
 | `step-3-mode.png` | 3 — Choose how you're paid (compounding vs. income) | §4.3 |
 | `step-4-settle.png` | 4 — Settle, then roll into the next epoch (full PAXG exposure, capped upside) | §4.2, §4.5 |
 | `step-5-withdraw.png` | 5 — Withdraw whenever you like (claimable after the current epoch) | §4.7 |
