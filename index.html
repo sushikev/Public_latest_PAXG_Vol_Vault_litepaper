@@ -303,7 +303,7 @@ This document is a high-level overview of the Enhanced protocol. It is informati
 
 <h2>1. Introduction</h2>
 
-<p>Enhanced is a general structured-yield infrastructure capable of supporting many vault products. This document, however, focuses specifically on the <strong>PAXG Volatility Income Vault</strong> — the first vault deployed on top of the infrastructure and the reference implementation for everything that follows. The architecture, RFQ mechanics, settlement model, and access-control gates described below apply to every future vault built on Enhanced; PAXG-specific parameters — epoch length, protocol fee, the compounding-vs-income mode toggle — are called out where they appear.</p>
+<p>Enhanced is structured-product vault infrastructure capable of supporting many vault products. This document, however, focuses specifically on the <strong>PAXG Volatility Income Vault</strong> — the first vault deployed on top of the infrastructure and the reference implementation for everything that follows. The architecture, RFQ mechanics, settlement model, and access-control gates described below apply to every future vault built on Enhanced; PAXG-specific parameters — epoch length, protocol fee, the compounding-vs-income mode toggle — are called out where they appear.</p>
 
 <p>Outside of stablecoins and the largest crypto assets, holders of onchain assets have few sustainable ways to earn yield. Lending markets depend on borrow demand that is structurally thin for most assets; automated market-making imposes impermanent loss that erodes the underlying; staking and emissions are inflationary and asset-specific.</p>
 
@@ -352,7 +352,7 @@ This document is a high-level overview of the Enhanced protocol. It is informati
   <li><strong>The vault layer</strong> sits on top of the core. The <code>EnhancedVault</code> contract implements the depositor-facing strategy: epoch accounting, deposit/withdrawal queues, and premium distribution. A vault calls into the core to write options on behalf of its depositors.</li>
 </ul>
 
-<p>The same core powers both interfaces. An institution selling options directly on its treasury hits the same execution gateway, signed by the same EIP-712 typed-data schema, settled by the same oracle, as a vault writing covered calls on depositors' tokens. This is the meaning of "structured-yield infrastructure": one primitive, two interfaces, shared security.</p>
+<p>The same core powers both interfaces. An institution selling options directly on its treasury hits the same execution gateway, signed by the same EIP-712 typed-data schema, settled by the same oracle, as a vault writing covered calls on depositors' tokens. This is the meaning of "structured-product vault infrastructure": one primitive, two interfaces, shared security.</p>
 
 <p>The contract topology is summarized below. The periphery layer sits on top of an execution gateway; the gateway sits on top of a Gamma-derived margin core; and a small registry contract (<code>AddressBook</code>) lets every core contract resolve its peers at runtime, so upgrades and redeployments do not require rewiring.</p>
 
