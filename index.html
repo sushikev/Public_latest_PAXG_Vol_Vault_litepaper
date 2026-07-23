@@ -231,21 +231,6 @@ document.documentElement.setAttribute("data-theme",
     #theme-toggle { display: none !important; }
   }
 </style>
-<style id="pw-gate-style">
-  #pw-gate{position:fixed;inset:0;z-index:9999;background:var(--bg,#fdfdfc);display:flex;align-items:center;justify-content:center;padding:24px;font-family:"Charter","Georgia","Iowan Old Style","Times New Roman",serif;}
-  #pw-gate .pw-box{max-width:360px;width:100%;text-align:center;}
-  #pw-gate h1{font-size:22px;margin:0 0 8px;color:var(--ink,#1a1a1a);letter-spacing:-0.01em;}
-  #pw-gate p{color:var(--muted,#5a5a5a);font-size:14px;line-height:1.55;margin:0 0 20px;}
-  #pw-gate form{display:flex;flex-direction:column;gap:10px;}
-  #pw-gate input{font-size:16px;padding:12px 14px;border:1px solid var(--line,#d8d8d8);border-radius:8px;background:var(--surface,#fff);color:var(--ink,#1a1a1a);font-family:inherit;}
-  #pw-gate input:focus{outline:none;border-color:var(--ink,#1a1a1a);}
-  #pw-gate button{font-size:15px;padding:12px 14px;border:none;border-radius:8px;background:var(--ink,#1a1a1a);color:var(--bg,#fff);cursor:pointer;font-family:inherit;}
-  #pw-gate button:hover{opacity:.88;}
-  #pw-gate .pw-error{color:#b00020;font-size:13px;min-height:18px;margin:4px 0 0;}
-  body:not(.unlocked){overflow:hidden;}
-  body:not(.unlocked) .container{display:none !important;}
-  body.unlocked #pw-gate{display:none;}
-</style>
 </head>
 <body>
 <button id="theme-toggle" type="button" aria-pressed="false" title="Switch to dark mode" aria-label="Toggle dark mode">
@@ -257,18 +242,6 @@ document.documentElement.setAttribute("data-theme",
     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
   </svg>
 </button>
-<div id="pw-gate" role="dialog" aria-modal="true" aria-label="Password required">
-  <div class="pw-box">
-    <h1>Thesis Vault - PAXG Vol Income Vault by Enhanced</h1>
-    <p>This document is access-restricted. Enter the password to continue.</p>
-    <form id="pw-form" autocomplete="off">
-      <input id="pw-input" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password">
-      <button type="submit">Unlock</button>
-      <p class="pw-error" id="pw-error" aria-live="polite"></p>
-    </form>
-  </div>
-</div>
-
 <div class="container">
 
 <header class="masthead">
@@ -666,41 +639,6 @@ This document is a high-level overview of Enhanced & its PAXG Vol Income Vault. 
 
 </div>
 
-<script id="pw-gate-script">
-(function(){
-  var HASH="740d13bba6c9c21069beb5fa398dd79f020eefc4a0e383eeab4998c22e6afe2d";
-  var KEY="paxg_lp_unlocked";
-  function unlock(){document.body.classList.add("unlocked");}
-  async function sha256(str){
-    var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(str));
-    return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0");}).join("");
-  }
-  try{ if(sessionStorage.getItem(KEY)==="1"){unlock();} }catch(e){}
-  document.addEventListener("DOMContentLoaded",function(){
-    var form=document.getElementById("pw-form");
-    var input=document.getElementById("pw-input");
-    var err=document.getElementById("pw-error");
-    if(input){input.focus();}
-    if(!form){return;}
-    form.addEventListener("submit",async function(e){
-      e.preventDefault();
-      err.textContent="";
-      var val=input.value||"";
-      var h;
-      try{ h=await sha256(val); }
-      catch(ex){ err.textContent="This page needs a secure (https) connection to unlock."; return; }
-      if(h===HASH){
-        try{sessionStorage.setItem(KEY,"1");}catch(ex){}
-        unlock();
-      }else{
-        err.textContent="Incorrect password.";
-        input.value="";
-        input.focus();
-      }
-    });
-  });
-})();
-</script>
 <script id="theme-toggle-script">
 (function(){
   var root=document.documentElement;
