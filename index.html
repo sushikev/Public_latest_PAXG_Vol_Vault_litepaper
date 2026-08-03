@@ -308,7 +308,160 @@ This document is a high-level overview of the PAXG Volatility Income Vault and t
 
 <p><strong>Enhanced improves on all four:</strong> competitive RFQ pricing among institutional makers, user-aligned strike design with an optional compounding mode to reepoch premium back into the underlying, superior asset selection focused on underserved assets where yield is genuinely scarce (including RWAs), and timing aligned with institutional capital moving onchain.</p>
 
-<h2>2. Architecture Overview</h2>
+<h2>2. The PAXG Volatility Income Vault</h2>
+
+<p>The vault is the automated, depositor-facing layer of the protocol. A vault is defined by an immutable <code>VaultParams</code> struct — fields covering the underlying, collateral, and strike assets, epoch length, capacity, minimum deposit, and target-strike metadata — and created by the owner via <code>createVault</code>. The vault's identifier is the keccak256 hash of its parameter set, so any parameter change yields a different vault; an existing vault can never be re-parameterized.</p>
+
+<h3>2.1 Why Gold</h3>
+
+<p><strong>Gold presents a compelling macro setup.</strong> A strong rally through 2024–2026 has lifted implied volatility (GVZ in the high 20s and even into the low 30s), while the asset's role as a structural inflation hedge tends to favor measured price action over extended timeframes. This is precisely the environment where covered-call income shines: elevated premiums paired with steady, range-bound behavior or controlled upward growth.</p>
+
+<h3>2.2 How It Works</h3>
+
+<p>The vault writes <strong>European-style covered call options on deposited PAXG at a low-delta 103–107% OTM strike</strong> on a <strong>biweekly (14-day) epoch</strong>. Institutional market makers compete via auction to buy these options, and the winning premium is credited to depositors upfront.</p>
+
+<p><strong>AI-powered strike and size selection.</strong> While the epoch duration is fixed at a biweekly cadence, the strike and option size are <em>not</em> statically dialed in. For each epoch the vault employs an <strong>AI-powered system that aggregates market insights, signals, and price action</strong> to find the most optimal strike price and size within the OTM band. The goal is simple: <strong>keep as much gold as possible in the strategy</strong> — maximizing the premium captured while minimizing the units settled away above the strike — which makes the vault materially more dynamic than fixed-strike TradFi alternatives. The depositor sees none of this complexity: it surfaces as <strong>AI-powered smart structured outcomes and payouts, in a single click</strong>.</p>
+
+<p>At expiry:</p>
+
+<ul>
+  <li><strong>If the gold price remains below the strike,</strong> the option expires worthless. Depositors keep their gold and the full premium.</li>
+  <li><strong>If gold rises above the strike,</strong> settlement occurs via unit transfer — only the difference is settled. Depositors keep the large majority of their gold position. It is worth reiterating that even in this scenario, the total dollar value of deposits at the end of the epoch is still <strong>higher than at the start</strong>; what is "lost" is merely the upside <em>beyond</em> the strike (capped upside, not capital loss).</li>
+</ul>
+
+<h3>2.3 Compounding and Income Modes</h3>
+
+<p>Depositors choose how their epoch premium is delivered. The choice is a per-user setting on the vault and can be toggled at any time.</p>
+
+<ul>
+  <li><strong>Compounding mode (default).</strong> Premium earned in USDC is automatically swapped to PAXG as soon as received, and the resulting PAXG is added to the depositor's principal during the next epoch. The position auto-compounds without manual intervention: yield is converted back into the underlying and immediately re-deployed when the next epoch starts.</li>
+  <li><strong>Income mode (optional toggle).</strong> Premium earned in USDC is credited to a separate, depositor-controlled balance and is <strong>withdrawable at any time</strong>, including during an active options epoch. There are no locks, no queueing, and no waiting on epoch settlement to access the income stream. The depositor's PAXG principal continues writing options on the rolling schedule; only the premium leg accrues to a withdrawable balance.</li>
+</ul>
+
+<p>Toggling between modes takes effect at the next epoch settlement. Switching from income to compounding does not retroactively sweep an existing income balance — already-accrued income remains withdrawable.</p>
+
+<h3>2.4 Target Audience</h3>
+
+<p>The vault is deliberately <strong>not</strong> positioned as a product designed to "outperform buy-and-hold gold." That framing sets the wrong benchmark. Systematic premium income is a different return profile, suited to different audiences with different investment objectives. The three personas below illustrate who it is built for.</p>
+
+<ul>
+  <li><strong>Persona A — The gold believer growing wealth.</strong> An institution or individual who holds gold as a long-term store of wealth and wants to grow that wealth predictably. Gold has rallied significantly over the past two years. What if it mean-reverts and ranges for the next two? What if prices drift slightly lower over the coming year? Systematic premium income provides a cushion in flat-to-down and ranging markets, while the vault's conservative out-of-the-money strategy retains the large majority of any upside. That combination makes it a strong contender as a <strong>predictable wealth-growth product</strong> for someone who already intends to hold gold through the cycle.</li>
+  <li><strong>Persona B — The holder who wants income without timing the exit.</strong> A user who already holds gold but is unsure when to take profit or sell to generate cash. Gold pays no dividend and produces no income on its own; realizing any return requires correctly timing a sale. By toggling on <strong>income mode</strong>, the USDC premium generated each epoch becomes withdrawable roughly every two weeks. The holder harnesses volatility to earn a recurring income stream — <strong>without ever having to time the sale</strong> of the underlying.</li>
+  <li><strong>Persona C — The patient compounder.</strong> An investor who wants gold exposure with a wealth-compounding mindset rather than a trading one. They don't expect gold to make dramatic moves every two weeks, so they value the peace of mind that comes from a steady premium stream cushioning any downside, while the conservative out-of-the-money strategy preserves the large majority of gold's upside. For this holder the appeal is the <strong>slow, systematic growth of their gold position</strong> — they are happy holding the majority of their gold exposure while income is being generated on top, premiums smoothing the ride and compounding quietly over time, without the need to watch the market or act on short-term volatility.</li>
+</ul>
+
+<h3>2.5 User Flow Diagram</h3>
+
+<p>A depositor makes a single deposit of PAXG into the vault and then chooses how epoch premium is delivered. From that one deposit, two distinct flows branch — <strong>compounding</strong> (default) and <strong>income</strong> (optional) — both driven by the same rolling options epoch and reconciled at settlement.</p>
+
+<div style="margin:1.6em 0;">
+<svg viewBox="0 0 720 700" style="width:100%;max-width:720px;height:auto;display:block;margin:0 auto;font-family:inherit;" role="img" aria-label="User flow: deposit PAXG, then compounding vs income mode">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#5a5a5a"/></marker>
+  </defs>
+  <g font-family="inherit" font-size="13" text-anchor="middle" fill="#1a1a1a">
+
+  <!-- main spine -->
+  <rect x="260" y="14" width="200" height="42" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.3"/>
+  <text x="360" y="40">User deposits PAXG</text>
+  <path d="M360,56 V82" fill="none" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="210" y="82" width="300" height="48" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.3"/>
+  <text x="360" y="102">Vault writes a covered call</text>
+  <text x="360" y="120">via the RFQ auction</text>
+  <path d="M360,130 V156" fill="none" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="200" y="156" width="320" height="48" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.3"/>
+  <text x="360" y="176">Market maker pays premium in USDC</text>
+  <text x="360" y="194">credited upfront</text>
+  <path d="M360,204 V226" fill="none" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <!-- decision -->
+  <polygon points="360,226 498,274 360,322 222,274" fill="#f4f4f2" stroke="#1a1a1a" stroke-width="1.3"/>
+  <text x="360" y="266">Premium delivery</text>
+  <text x="360" y="283">mode?</text>
+  <text x="360" y="300" fill="#5a5a5a" font-size="11" font-style="italic">per-user · toggle anytime</text>
+
+  <!-- branches -->
+  <path d="M222,274 H185 V338" fill="none" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M498,274 H535 V338" fill="none" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="150" y="262" fill="#5a5a5a" font-size="11" font-style="italic">default</text>
+  <text x="572" y="262" fill="#5a5a5a" font-size="11" font-style="italic">optional</text>
+
+  <!-- column headers -->
+  <rect x="40" y="338" width="290" height="36" rx="6" fill="#1a1a1a" stroke="#1a1a1a"/>
+  <text x="185" y="361" fill="#ffffff" font-weight="600">COMPOUNDING — default</text>
+  <rect x="390" y="338" width="290" height="36" rx="6" fill="#1a1a1a" stroke="#1a1a1a"/>
+  <text x="535" y="361" fill="#ffffff" font-weight="600">INCOME — optional</text>
+
+  <!-- left column steps -->
+  <path d="M185,374 V394" fill="none" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#ar)"/>
+  <rect x="40" y="394" width="290" height="42" rx="6" fill="#f7f7f5" stroke="#c8c8c8" stroke-width="1.1"/>
+  <text x="185" y="420">Premium (USDC) auto-swapped to PAXG</text>
+  <path d="M185,436 V456" fill="none" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#ar)"/>
+  <rect x="40" y="456" width="290" height="42" rx="6" fill="#f7f7f5" stroke="#c8c8c8" stroke-width="1.1"/>
+  <text x="185" y="482">PAXG added to principal next epoch</text>
+  <path d="M185,498 V518" fill="none" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#ar)"/>
+  <rect x="40" y="518" width="290" height="42" rx="6" fill="#f7f7f5" stroke="#c8c8c8" stroke-width="1.1"/>
+  <text x="185" y="544">Position auto-compounds — principal grows</text>
+
+  <!-- right column steps -->
+  <path d="M535,374 V394" fill="none" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#ar)"/>
+  <rect x="390" y="394" width="290" height="42" rx="6" fill="#f7f7f5" stroke="#c8c8c8" stroke-width="1.1"/>
+  <text x="535" y="420">Premium (USDC) &#8594; separate balance</text>
+  <path d="M535,436 V456" fill="none" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#ar)"/>
+  <rect x="390" y="456" width="290" height="42" rx="6" fill="#f7f7f5" stroke="#c8c8c8" stroke-width="1.1"/>
+  <text x="535" y="482">Withdraw anytime — no lock, no queue</text>
+  <path d="M535,498 V518" fill="none" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#ar)"/>
+  <rect x="390" y="518" width="290" height="42" rx="6" fill="#f7f7f5" stroke="#c8c8c8" stroke-width="1.1"/>
+  <text x="535" y="544">PAXG principal keeps writing options</text>
+
+  <!-- merge -->
+  <path d="M185,560 V582 H360" fill="none" stroke="#5a5a5a" stroke-width="1.5"/>
+  <path d="M535,560 V582 H360" fill="none" stroke="#5a5a5a" stroke-width="1.5"/>
+  <path d="M360,582 V602" fill="none" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <rect x="40" y="602" width="640" height="80" rx="6" fill="#f4f4f2" stroke="#1a1a1a" stroke-width="1.3"/>
+  <text x="360" y="626">At epoch expiry — below strike: keep PAXG + full premium.</text>
+  <text x="360" y="645">Above strike: unit-settle the difference, keep the majority of PAXG</text>
+  <text x="360" y="664">(epoch-end value still higher than start). Then roll into the next epoch.</text>
+  </g>
+</svg>
+<p style="text-align:center;color:var(--muted);font-size:.85em;font-style:italic;margin-top:.4em;">Figure 1. Depositor flow — one PAXG deposit, then the two premium-delivery modes, reconciled at each epoch settlement.</p>
+</div>
+
+<h3>2.6 Comparison to TradFi Gold Covered-Call Products</h3>
+
+<p>The vault was reverse-engineered from every live gold covered-call ETF in traditional finance. The structural advantages of the onchain approach surface clearly side by side:</p>
+
+<table>
+  <thead>
+    <tr><th>Product</th><th>Strike</th><th>Tenor</th><th>Expense Ratio</th><th>KYC</th><th>Yield</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>GLDI</strong></td><td>103% OTM</td><td>Monthly</td><td>0.65%</td><td>Yes</td><td>~14%</td></tr>
+    <tr><td><strong>IAUI (NEOS)</strong></td><td>Dynamic OTM</td><td>Monthly</td><td>0.49%</td><td>Yes</td><td>~13%</td></tr>
+    <tr><td><strong>ZWGD (BMO)</strong></td><td>OTM spread</td><td>1–2 month</td><td>0.65%</td><td>Yes</td><td>~5%</td></tr>
+    <tr><td><strong>IGLD (FT Vest)</strong></td><td>ATM</td><td>Annual</td><td>0.85%</td><td>Yes</td><td>~8.5%</td></tr>
+    <tr><td><strong>Enhanced PAXG Vol Income Vault</strong></td><td>103–107% OTM (dynamic)</td><td><strong>Biweekly</strong></td><td><strong>0.5% mgmt fee</strong> <span style="opacity:.7;font-size:.85em;">(billed per epoch, ~2 wks)</span></td><td><strong>No</strong></td><td><strong>4–14%</strong> (premiums only)</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Key structural advantages:</strong> a materially lower management fee than TradFi with no embedded distribution layers; no KYC barrier and global permissionless access; 24/7 market operation versus exchange-hours-only in TradFi; a biweekly tenor for faster theta capture; and onchain settlement transparency on every fill, fee, and expiry.</p>
+
+<p><strong>A note on risk.</strong> This vault is not principal protected. If gold rises sharply through the strike during an epoch, depositors end the epoch holding fewer PAXG units than they started with. The dollar value of the position is typically still higher than at the start of the epoch — the premium plus gold appreciation up to the strike — so the practical effect is <strong>capped upside, not capital loss</strong>. But unit count can fluctuate.</p>
+
+<h3>2.7 Deposits and Withdrawals</h3>
+
+<p>Deposits and withdrawals do not take effect immediately. Both enqueue the user and settle at the next epoch boundary, so all participants in an epoch share its outcome pro rata. Each user has principal tracked in explicit states — pending, active, and claimable — and the vault emits a typed event on every transition. Premiums earned during an epoch are credited to the user's record at settlement and may be claimed independently of principal.</p>
+
+<h2>3. The RFQ Auction</h2>
+
+<p>Every option position in Enhanced originates from a request-for-quote auction. A market maker signs an EIP-712 <strong>Quote</strong> that fixes every economic term — asset, strike, expiry, price, quantity, direction, collateral, and an expiration on the quote itself. The taker — the vault, acting on behalf of its depositors — reviews quotes from competing makers, picks one, and countersigns a matching <strong>Confirmation</strong> bound to the maker's signature. A backend operator relays the matched pair to the on-chain execution gateway, which verifies the signatures, opens an isolated margin vault for the taker, mints and sells the option to the maker, and routes the premium back — all in a single atomic transaction.</p>
+
+<p>Because every economic term is signed by the counterparty, the operator cannot front-run an order into a different price, quantity, or strike. Replay is prevented by single-use signed digests.</p>
+
+<h2>4. Architecture Overview</h2>
 
 <p>Enhanced is organized as two clean layers:</p>
 
@@ -391,159 +544,6 @@ This document is a high-level overview of the PAXG Volatility Income Vault and t
 │   Every core contract initializes with an AddressBook and resolves        │
 │   its peers through it.                                                   │
 └───────────────────────────────────────────────────────────────────────────┘</code></pre>
-
-<h2>3. The RFQ Auction</h2>
-
-<p>Every option position in Enhanced originates from a request-for-quote auction. A market maker signs an EIP-712 <strong>Quote</strong> that fixes every economic term — asset, strike, expiry, price, quantity, direction, collateral, and an expiration on the quote itself. The taker — the vault, acting on behalf of its depositors — reviews quotes from competing makers, picks one, and countersigns a matching <strong>Confirmation</strong> bound to the maker's signature. A backend operator relays the matched pair to the on-chain execution gateway, which verifies the signatures, opens an isolated margin vault for the taker, mints and sells the option to the maker, and routes the premium back — all in a single atomic transaction.</p>
-
-<p>Because every economic term is signed by the counterparty, the operator cannot front-run an order into a different price, quantity, or strike. Replay is prevented by single-use signed digests.</p>
-
-<h2>4. The PAXG Volatility Income Vault</h2>
-
-<p>The vault is the automated, depositor-facing layer of the protocol. A vault is defined by an immutable <code>VaultParams</code> struct — fields covering the underlying, collateral, and strike assets, epoch length, capacity, minimum deposit, and target-strike metadata — and created by the owner via <code>createVault</code>. The vault's identifier is the keccak256 hash of its parameter set, so any parameter change yields a different vault; an existing vault can never be re-parameterized.</p>
-
-<h3>4.1 Why Gold</h3>
-
-<p><strong>Gold presents a compelling macro setup.</strong> A strong rally through 2024–2026 has lifted implied volatility (GVZ in the high 20s and even into the low 30s), while the asset's role as a structural inflation hedge tends to favor measured price action over extended timeframes. This is precisely the environment where covered-call income shines: elevated premiums paired with steady, range-bound behavior or controlled upward growth.</p>
-
-<h3>4.2 How It Works</h3>
-
-<p>The vault writes <strong>European-style covered call options on deposited PAXG at a low-delta 103–107% OTM strike</strong> on a <strong>biweekly (14-day) epoch</strong>. Institutional market makers compete via auction to buy these options, and the winning premium is credited to depositors upfront.</p>
-
-<p><strong>AI-powered strike and size selection.</strong> While the epoch duration is fixed at a biweekly cadence, the strike and option size are <em>not</em> statically dialed in. For each epoch the vault employs an <strong>AI-powered system that aggregates market insights, signals, and price action</strong> to find the most optimal strike price and size within the OTM band. The goal is simple: <strong>keep as much gold as possible in the strategy</strong> — maximizing the premium captured while minimizing the units settled away above the strike — which makes the vault materially more dynamic than fixed-strike TradFi alternatives. The depositor sees none of this complexity: it surfaces as <strong>AI-powered smart structured outcomes and payouts, in a single click</strong>.</p>
-
-<p>At expiry:</p>
-
-<ul>
-  <li><strong>If the gold price remains below the strike,</strong> the option expires worthless. Depositors keep their gold and the full premium.</li>
-  <li><strong>If gold rises above the strike,</strong> settlement occurs via unit transfer — only the difference is settled. Depositors keep the large majority of their gold position. It is worth reiterating that even in this scenario, the total dollar value of deposits at the end of the epoch is still <strong>higher than at the start</strong>; what is "lost" is merely the upside <em>beyond</em> the strike (capped upside, not capital loss).</li>
-</ul>
-
-<h3>4.3 Compounding and Income Modes</h3>
-
-<p>Depositors choose how their epoch premium is delivered. The choice is a per-user setting on the vault and can be toggled at any time.</p>
-
-<ul>
-  <li><strong>Compounding mode (default).</strong> Premium earned in USDC is automatically swapped to PAXG as soon as received, and the resulting PAXG is added to the depositor's principal during the next epoch. The position auto-compounds without manual intervention: yield is converted back into the underlying and immediately re-deployed when the next epoch starts.</li>
-  <li><strong>Income mode (optional toggle).</strong> Premium earned in USDC is credited to a separate, depositor-controlled balance and is <strong>withdrawable at any time</strong>, including during an active options epoch. There are no locks, no queueing, and no waiting on epoch settlement to access the income stream. The depositor's PAXG principal continues writing options on the rolling schedule; only the premium leg accrues to a withdrawable balance.</li>
-</ul>
-
-<p>Toggling between modes takes effect at the next epoch settlement. Switching from income to compounding does not retroactively sweep an existing income balance — already-accrued income remains withdrawable.</p>
-
-<h3>4.4 Target Audience</h3>
-
-<p>The vault is deliberately <strong>not</strong> positioned as a product designed to "outperform buy-and-hold gold." That framing sets the wrong benchmark. Systematic premium income is a different return profile, suited to different audiences with different investment objectives. The three personas below illustrate who it is built for.</p>
-
-<ul>
-  <li><strong>Persona A — The gold believer growing wealth.</strong> An institution or individual who holds gold as a long-term store of wealth and wants to grow that wealth predictably. Gold has rallied significantly over the past two years. What if it mean-reverts and ranges for the next two? What if prices drift slightly lower over the coming year? Systematic premium income provides a cushion in flat-to-down and ranging markets, while the vault's conservative out-of-the-money strategy retains the large majority of any upside. That combination makes it a strong contender as a <strong>predictable wealth-growth product</strong> for someone who already intends to hold gold through the cycle.</li>
-  <li><strong>Persona B — The holder who wants income without timing the exit.</strong> A user who already holds gold but is unsure when to take profit or sell to generate cash. Gold pays no dividend and produces no income on its own; realizing any return requires correctly timing a sale. By toggling on <strong>income mode</strong>, the USDC premium generated each epoch becomes withdrawable roughly every two weeks. The holder harnesses volatility to earn a recurring income stream — <strong>without ever having to time the sale</strong> of the underlying.</li>
-  <li><strong>Persona C — The patient compounder.</strong> An investor who wants gold exposure with a wealth-compounding mindset rather than a trading one. They don't expect gold to make dramatic moves every two weeks, so they value the peace of mind that comes from a steady premium stream cushioning any downside, while the conservative out-of-the-money strategy preserves the large majority of gold's upside. For this holder the appeal is the <strong>slow, systematic growth of their gold position</strong> — they are happy holding the majority of their gold exposure while income is being generated on top, premiums smoothing the ride and compounding quietly over time, without the need to watch the market or act on short-term volatility.</li>
-</ul>
-
-<h3>4.5 User Flow Diagram</h3>
-
-<p>A depositor makes a single deposit of PAXG into the vault and then chooses how epoch premium is delivered. From that one deposit, two distinct flows branch — <strong>compounding</strong> (default) and <strong>income</strong> (optional) — both driven by the same rolling options epoch and reconciled at settlement.</p>
-
-<div style="margin:1.6em 0;">
-<svg viewBox="0 0 720 700" style="width:100%;max-width:720px;height:auto;display:block;margin:0 auto;font-family:inherit;" role="img" aria-label="User flow: deposit PAXG, then compounding vs income mode">
-  <defs>
-    <marker id="ar" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#5a5a5a"/></marker>
-  </defs>
-  <g font-family="inherit" font-size="13" text-anchor="middle" fill="#1a1a1a">
-
-  <!-- main spine -->
-  <rect x="260" y="14" width="200" height="42" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.3"/>
-  <text x="360" y="40">User deposits PAXG</text>
-  <path d="M360,56 V82" fill="none" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#ar)"/>
-
-  <rect x="210" y="82" width="300" height="48" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.3"/>
-  <text x="360" y="102">Vault writes a covered call</text>
-  <text x="360" y="120">via the RFQ auction</text>
-  <path d="M360,130 V156" fill="none" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#ar)"/>
-
-  <rect x="200" y="156" width="320" height="48" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.3"/>
-  <text x="360" y="176">Market maker pays premium in USDC</text>
-  <text x="360" y="194">credited upfront</text>
-  <path d="M360,204 V226" fill="none" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#ar)"/>
-
-  <!-- decision -->
-  <polygon points="360,226 498,274 360,322 222,274" fill="#f4f4f2" stroke="#1a1a1a" stroke-width="1.3"/>
-  <text x="360" y="266">Premium delivery</text>
-  <text x="360" y="283">mode?</text>
-  <text x="360" y="300" fill="#5a5a5a" font-size="11" font-style="italic">per-user · toggle anytime</text>
-
-  <!-- branches -->
-  <path d="M222,274 H185 V338" fill="none" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#ar)"/>
-  <path d="M498,274 H535 V338" fill="none" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#ar)"/>
-  <text x="150" y="262" fill="#5a5a5a" font-size="11" font-style="italic">default</text>
-  <text x="572" y="262" fill="#5a5a5a" font-size="11" font-style="italic">optional</text>
-
-  <!-- column headers -->
-  <rect x="40" y="338" width="290" height="36" rx="6" fill="#1a1a1a" stroke="#1a1a1a"/>
-  <text x="185" y="361" fill="#ffffff" font-weight="600">COMPOUNDING — default</text>
-  <rect x="390" y="338" width="290" height="36" rx="6" fill="#1a1a1a" stroke="#1a1a1a"/>
-  <text x="535" y="361" fill="#ffffff" font-weight="600">INCOME — optional</text>
-
-  <!-- left column steps -->
-  <path d="M185,374 V394" fill="none" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#ar)"/>
-  <rect x="40" y="394" width="290" height="42" rx="6" fill="#f7f7f5" stroke="#c8c8c8" stroke-width="1.1"/>
-  <text x="185" y="420">Premium (USDC) auto-swapped to PAXG</text>
-  <path d="M185,436 V456" fill="none" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#ar)"/>
-  <rect x="40" y="456" width="290" height="42" rx="6" fill="#f7f7f5" stroke="#c8c8c8" stroke-width="1.1"/>
-  <text x="185" y="482">PAXG added to principal next epoch</text>
-  <path d="M185,498 V518" fill="none" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#ar)"/>
-  <rect x="40" y="518" width="290" height="42" rx="6" fill="#f7f7f5" stroke="#c8c8c8" stroke-width="1.1"/>
-  <text x="185" y="544">Position auto-compounds — principal grows</text>
-
-  <!-- right column steps -->
-  <path d="M535,374 V394" fill="none" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#ar)"/>
-  <rect x="390" y="394" width="290" height="42" rx="6" fill="#f7f7f5" stroke="#c8c8c8" stroke-width="1.1"/>
-  <text x="535" y="420">Premium (USDC) &#8594; separate balance</text>
-  <path d="M535,436 V456" fill="none" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#ar)"/>
-  <rect x="390" y="456" width="290" height="42" rx="6" fill="#f7f7f5" stroke="#c8c8c8" stroke-width="1.1"/>
-  <text x="535" y="482">Withdraw anytime — no lock, no queue</text>
-  <path d="M535,498 V518" fill="none" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#ar)"/>
-  <rect x="390" y="518" width="290" height="42" rx="6" fill="#f7f7f5" stroke="#c8c8c8" stroke-width="1.1"/>
-  <text x="535" y="544">PAXG principal keeps writing options</text>
-
-  <!-- merge -->
-  <path d="M185,560 V582 H360" fill="none" stroke="#5a5a5a" stroke-width="1.5"/>
-  <path d="M535,560 V582 H360" fill="none" stroke="#5a5a5a" stroke-width="1.5"/>
-  <path d="M360,582 V602" fill="none" stroke="#5a5a5a" stroke-width="1.5" marker-end="url(#ar)"/>
-
-  <rect x="40" y="602" width="640" height="80" rx="6" fill="#f4f4f2" stroke="#1a1a1a" stroke-width="1.3"/>
-  <text x="360" y="626">At epoch expiry — below strike: keep PAXG + full premium.</text>
-  <text x="360" y="645">Above strike: unit-settle the difference, keep the majority of PAXG</text>
-  <text x="360" y="664">(epoch-end value still higher than start). Then roll into the next epoch.</text>
-  </g>
-</svg>
-<p style="text-align:center;color:var(--muted);font-size:.85em;font-style:italic;margin-top:.4em;">Figure 1. Depositor flow — one PAXG deposit, then the two premium-delivery modes, reconciled at each epoch settlement.</p>
-</div>
-
-<h3>4.6 Comparison to TradFi Gold Covered-Call Products</h3>
-
-<p>The vault was reverse-engineered from every live gold covered-call ETF in traditional finance. The structural advantages of the onchain approach surface clearly side by side:</p>
-
-<table>
-  <thead>
-    <tr><th>Product</th><th>Strike</th><th>Tenor</th><th>Expense Ratio</th><th>KYC</th><th>Yield</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><strong>GLDI</strong></td><td>103% OTM</td><td>Monthly</td><td>0.65%</td><td>Yes</td><td>~14%</td></tr>
-    <tr><td><strong>IAUI (NEOS)</strong></td><td>Dynamic OTM</td><td>Monthly</td><td>0.49%</td><td>Yes</td><td>~13%</td></tr>
-    <tr><td><strong>ZWGD (BMO)</strong></td><td>OTM spread</td><td>1–2 month</td><td>0.65%</td><td>Yes</td><td>~5%</td></tr>
-    <tr><td><strong>IGLD (FT Vest)</strong></td><td>ATM</td><td>Annual</td><td>0.85%</td><td>Yes</td><td>~8.5%</td></tr>
-    <tr><td><strong>Enhanced PAXG Vol Income Vault</strong></td><td>103–107% OTM (dynamic)</td><td><strong>Biweekly</strong></td><td><strong>0.5% mgmt fee</strong> <span style="opacity:.7;font-size:.85em;">(billed per epoch, ~2 wks)</span></td><td><strong>No</strong></td><td><strong>4–14%</strong> (premiums only)</td></tr>
-  </tbody>
-</table>
-
-<p><strong>Key structural advantages:</strong> a materially lower management fee than TradFi with no embedded distribution layers; no KYC barrier and global permissionless access; 24/7 market operation versus exchange-hours-only in TradFi; a biweekly tenor for faster theta capture; and onchain settlement transparency on every fill, fee, and expiry.</p>
-
-<p><strong>A note on risk.</strong> This vault is not principal protected. If gold rises sharply through the strike during an epoch, depositors end the epoch holding fewer PAXG units than they started with. The dollar value of the position is typically still higher than at the start of the epoch — the premium plus gold appreciation up to the strike — so the practical effect is <strong>capped upside, not capital loss</strong>. But unit count can fluctuate.</p>
-
-<h3>4.7 Deposits and Withdrawals</h3>
-
-<p>Deposits and withdrawals do not take effect immediately. Both enqueue the user and settle at the next epoch boundary, so all participants in an epoch share its outcome pro rata. Each user has principal tracked in explicit states — pending, active, and claimable — and the vault emits a typed event on every transition. Premiums earned during an epoch are credited to the user's record at settlement and may be claimed independently of principal.</p>
 
 <h2>5. Access Control</h2>
 
