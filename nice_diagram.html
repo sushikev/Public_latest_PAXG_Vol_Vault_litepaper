@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enhanced — Contract Topology Diagram</title>
+<script>(function(){try{var s=localStorage.getItem("theme");
+document.documentElement.setAttribute("data-theme",
+  s||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
+}catch(e){}})();</script>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --muted: #5a5a5a;
+    --line: #d8d8d8;
+    --bg: #fdfdfc;
+    --code-bg: #f4f4f2;
+    color-scheme: light;
+  }
+  html[data-theme="dark"] {
+    --ink: #e8e8e4;
+    --muted: #9a9a95;
+    --line: #34343a;
+    --bg: #16161a;
+    --code-bg: #23232b;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+  }
+  body {
+    font-family: "Charter", "Georgia", "Iowan Old Style", "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 28px 72px;
+  }
+  h1 {
+    font-size: 24px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    margin: 0 0 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  pre {
+    background: var(--code-bg);
+    padding: 14px 16px;
+    border-radius: 4px;
+    overflow-x: auto;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 13.5px;
+    line-height: 1.55;
+    margin: 0;
+  }
+  pre code { background: transparent; padding: 0; font-size: inherit; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Contract Topology</h1>
+<p class="subtitle">Enhanced — PAXG Vol Income Vault. Periphery → execution gateway → margin core → registry.</p>
+
+<pre><code>┌───────────────────────────────────────────────────────────────────────────┐
+│ PERIPHERY (product layer)                                                 │
+│                                                                           │
+│   ┌──────────────────────────────────────────────────────────────────┐    │
+│   │ EnhancedVault.sol                                                │    │
+│   │  - epoch-based strategy vault, mapping-based per-user accounting │    │
+│   │  - libs: EnhancedVaultCycleLib, EnhancedVaultRecordsLib          │    │
+│   │  - calls → IEnhancedOptions, ISwapRouter, Parser                 │    │
+│   └──────────────────────────────────────────────────────────────────┘    │
+└───────────────────────────────────────────────────────────────────────────┘
+                                  │
+                                  ▼ IEnhancedOptions
+┌───────────────────────────────────────────────────────────────────────────┐
+│ EXECUTION GATEWAY (src/core)                                              │
+│                                                                           │
+│   ┌──────────────────────────────────────────────────────────────────┐    │
+│   │ EnhancedOptions.sol  (inherits MMarket)                          │    │
+│   │  - option lifecycle: open / close / settle                       │    │
+│   │  - uses: Parser, Actions, MarginVault, MMarketOperations         │    │
+│   │  - calls → IController, IOtokenFactory, MarginCalculator         │    │
+│   └────────────────────────────┬─────────────────────────────────────┘    │
+│                                │                                          │
+│   ┌────────────────────────────▼─────────────────────────────────────┐    │
+│   │ MMarket.sol  (EIP-712 order-matching base)                       │    │
+│   │  - lib: MMarketOperations                                        │    │
+│   └──────────────────────────────────────────────────────────────────┘    │
+└───────────────────────────────────────────────────────────────────────────┘
+                                  │
+                                  ▼
+┌───────────────────────────────────────────────────────────────────────────┐
+│ MARGIN CORE (Gamma-derived)                                               │
+│                                                                           │
+│   Controller.sol  ──── forwards actions ───►  ControllerLogic.sol         │
+│      (entry, reentrancy,                       (mutating logic;           │
+│       authorization)                            handle* helpers gated     │
+│                                                 by onlyController)        │
+│            │                                                              │
+│            │ reads/writes via AddressBookInterface                        │
+│            ▼                                                              │
+│   ┌──────────────┐  ┌──────────────┐  ┌──────────────────┐                │
+│   │ MarginPool   │  │ Margin       │  │ Whitelist        │                │
+│   │ (custody)    │  │ Calculator   │  │ (products, etc.) │                │
+│   └──────────────┘  └──────┬───────┘  └──────────────────┘                │
+│                            │                                              │
+│                            ▼                                              │
+│                     ┌──────────────┐         ┌────────────────────────┐   │
+│                     │ Oracle       │ ◄────── │ ManualPricer           │   │
+│                     │ (price hub)  │         │ (impl of               │   │
+│                     └──────────────┘         │  EnhancedPricer iface) │   │
+│                                              └────────────────────────┘   │
+│                                                                           │
+│   ┌──────────────────────────────────────────────────────────────────┐    │
+│   │ OtokenFactory ─clones──► Otoken (ERC20 option token, 8 decimals) │    │
+│   │  (impl stored in AddressBook under OTOKEN_IMPL)                  │    │
+│   └──────────────────────────────────────────────────────────────────┘    │
+│                                                                           │
+│   libs: Actions, MarginVault, FixedPointInt256, Parser                    │
+└───────────────────────────────────────────────────────────────────────────┘
+                                  │
+                                  ▼
+┌───────────────────────────────────────────────────────────────────────────┐
+│ REGISTRY                                                                  │
+│                                                                           │
+│   AddressBook.sol  (UUPS, owner-controlled)                               │
+│     keys: OTOKEN_IMPL, OTOKEN_FACTORY, WHITELIST, CONTROLLER,             │
+│           MARGIN_POOL, MARGIN_CALCULATOR, CONTROLLER_LOGIC, ORACLE        │
+│                                                                           │
+│   Every core contract initializes with an AddressBook and resolves        │
+│   its peers through it.                                                   │
+└───────────────────────────────────────────────────────────────────────────┘</code></pre>
+
+</div>
+</body>
+</html>
