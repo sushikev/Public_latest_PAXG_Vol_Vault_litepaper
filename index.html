@@ -449,9 +449,11 @@ This document is a high-level overview of the PAXG Volatility Income Vault and t
 
 <p><strong>Key structural advantages:</strong> a materially lower management fee than TradFi with no embedded distribution layers; no KYC barrier and global permissionless access; 24/7 market operation versus exchange-hours-only in TradFi; a biweekly tenor for faster theta capture; and onchain settlement transparency on every fill, fee, and expiry.</p>
 
-<p><strong>A note on risk.</strong> This vault is not principal protected. If gold rises sharply through the strike during an epoch, depositors end the epoch holding fewer PAXG units than they started with. The dollar value of the position is typically still higher than at the start of the epoch — the premium plus gold appreciation up to the strike — so the practical effect is <strong>capped upside, not capital loss</strong>. But unit count can fluctuate.</p>
+<h3>2.7 A Note on Risk</h3>
 
-<h3>2.7 Deposits and Withdrawals</h3>
+<p>This vault is not principal protected. If gold rises sharply through the strike during an epoch, depositors end the epoch holding fewer PAXG units than they started with. The dollar value of the position is typically still higher than at the start of the epoch — the premium plus gold appreciation up to the strike — so the practical effect is <strong>capped upside, not capital loss</strong>. But unit count can fluctuate.</p>
+
+<h3>2.8 Deposits and Withdrawals</h3>
 
 <p>Deposits and withdrawals do not take effect immediately. Both enqueue the user and settle at the next epoch boundary, so all participants in an epoch share its outcome pro rata. Each user has principal tracked in explicit states — pending, active, and claimable — and the vault emits a typed event on every transition. Premiums earned during an epoch are credited to the user's record at settlement and may be claimed independently of principal.</p>
 
