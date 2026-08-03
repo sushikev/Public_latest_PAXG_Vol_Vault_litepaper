@@ -436,18 +436,21 @@ This document is a high-level overview of the PAXG Volatility Income Vault and t
 
 <table>
   <thead>
-    <tr><th>Product</th><th>AUM</th><th>Strike</th><th>Tenor</th><th>Expense Ratio</th><th>KYC</th><th>Yield</th></tr>
+    <tr><th>Product</th><th>AUM</th><th>Strike</th><th>Tenor</th><th>Expense Ratio</th><th>KYC</th><th>Yield</th><th>Upside Profile</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>GLDI</strong></td><td>~$160M</td><td>103% OTM</td><td>Monthly</td><td>0.65%</td><td>Yes</td><td>~14%</td></tr>
-    <tr><td><strong>IAUI (NEOS)</strong></td><td>~$470M</td><td>Dynamic OTM</td><td>Monthly</td><td>0.49%</td><td>Yes</td><td>~13%</td></tr>
-    <tr><td><strong>ZWGD (BMO)</strong></td><td>~C$33M</td><td>OTM spread</td><td>1–2 month</td><td>0.65%</td><td>Yes</td><td>~5%</td></tr>
-    <tr><td><strong>IGLD (FT Vest)</strong></td><td>~$525M</td><td>ATM</td><td>Annual</td><td>0.85%</td><td>Yes</td><td>~8.5%</td></tr>
-    <tr><td><strong>Enhanced PAXG Vol Income Vault</strong></td><td>N/A</td><td>103–107% OTM (dynamic)</td><td><strong>Biweekly</strong></td><td><strong>0.5% mgmt fee</strong> <span style="opacity:.7;font-size:.85em;">(billed per epoch, ~2 wks)</span></td><td><strong>No</strong></td><td><strong>4–14%</strong> (premiums only)</td></tr>
+    <tr><td><strong>GLDI</strong></td><td>~$160M</td><td>103% OTM</td><td>Monthly</td><td>0.65%</td><td>Yes</td><td>~14%</td><td>Capped at ~3% per month</td></tr>
+    <tr><td><strong>IAUI (NEOS)</strong></td><td>~$470M</td><td>Dynamic OTM</td><td>Monthly</td><td>0.49%</td><td>Yes</td><td>~13%</td><td>Capped, varies month to month</td></tr>
+    <tr><td><strong>ZWGD (BMO)</strong></td><td>~C$33M</td><td>OTM spread</td><td>1–2 month</td><td>0.65%</td><td>Yes</td><td>~5%</td><td>Partially capped (partial overwrite)</td></tr>
+    <tr><td><strong>IGLD (FT Vest)</strong></td><td>~$525M</td><td>ATM</td><td>Annual</td><td>0.85%</td><td>Yes</td><td>~8.5%</td><td>Capped for the full year</td></tr>
+    <tr><td><strong>GDXY (YieldMax)</strong></td><td>~$250M</td><td>ATM (synthetic)</td><td>Weekly/monthly</td><td>~1.0%</td><td>Yes</td><td>~70% distribution rate*</td><td>Sells nearly all upside; yield-first, NAV erodes</td></tr>
+    <tr><td><strong>Enhanced PAXG Vol Income Vault</strong></td><td>N/A</td><td>103–107% OTM (dynamic)</td><td><strong>Biweekly</strong></td><td><strong>0.5% mgmt fee</strong> <span style="opacity:.7;font-size:.85em;">(billed per epoch, ~2 wks)</span></td><td><strong>No</strong></td><td><strong>4–14%</strong> (premiums only)</td><td><strong>Most conservative — keeps majority of gold upside</strong></td></tr>
   </tbody>
 </table>
 
-<p><strong>Key structural advantages:</strong> a materially lower management fee than TradFi with no embedded distribution layers; no KYC barrier and global permissionless access; 24/7 market operation versus exchange-hours-only in TradFi; a biweekly tenor for faster theta capture; and onchain settlement transparency on every fill, fee, and expiry.</p>
+<p style="color:var(--muted);font-size:.85em;font-style:italic;margin-top:.4em;">* GDXY writes synthetic covered calls on GDX (gold miners) rather than gold bullion; its headline distribution rate is largely return of capital and comes with materially higher volatility and NAV erosion.</p>
+
+<p><strong>Key structural advantages:</strong> a materially lower management fee than TradFi with no embedded distribution layers; no KYC barrier and global permissionless access; 24/7 market operation versus exchange-hours-only in TradFi; a biweekly tenor for faster theta capture; and onchain settlement transparency on every fill, fee, and expiry. It is also the most conservative product in the peer set on upside: writing 103–107% OTM keeps the majority of gold appreciation for depositors, where peers cap returns at or near spot — and in the extreme case sell nearly all of the upside for headline yield.</p>
 
 <h3>2.7 A Note on Risk</h3>
 
