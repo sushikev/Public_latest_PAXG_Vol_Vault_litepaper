@@ -477,78 +477,7 @@ This document is a high-level overview of the PAXG Volatility Income Vault and t
 
 <p>The vault and the core share one execution path. Every covered call the vault writes on depositors' tokens hits the same execution gateway, is signed by the same EIP-712 typed-data schema, and is settled by the same oracle as any other option written through Enhanced. This is the meaning of "structured-product vault infrastructure": one primitive, shared security — and every future vault built on Enhanced inherits the same foundation.</p>
 
-<p>The contract topology is summarized below. The periphery layer sits on top of an execution gateway; the gateway sits on top of a Gamma-derived margin core; and a small registry contract (<code>AddressBook</code>) lets every core contract resolve its peers at runtime, so upgrades and redeployments do not require rewiring.</p>
-
-<pre><code>┌───────────────────────────────────────────────────────────────────────────┐
-│ PERIPHERY (product layer)                                                 │
-│                                                                           │
-│   ┌──────────────────────────────────────────────────────────────────┐    │
-│   │ EnhancedVault.sol                                                │    │
-│   │  - epoch-based strategy vault, mapping-based per-user accounting │    │
-│   │  - libs: EnhancedVaultCycleLib, EnhancedVaultRecordsLib          │    │
-│   │  - calls → IEnhancedOptions, ISwapRouter, Parser                 │    │
-│   └──────────────────────────────────────────────────────────────────┘    │
-└───────────────────────────────────────────────────────────────────────────┘
-                                  │
-                                  ▼ IEnhancedOptions
-┌───────────────────────────────────────────────────────────────────────────┐
-│ EXECUTION GATEWAY (src/core)                                              │
-│                                                                           │
-│   ┌──────────────────────────────────────────────────────────────────┐    │
-│   │ EnhancedOptions.sol  (inherits MMarket)                          │    │
-│   │  - option lifecycle: open / close / settle                       │    │
-│   │  - uses: Parser, Actions, MarginVault, MMarketOperations         │    │
-│   │  - calls → IController, IOtokenFactory, MarginCalculator         │    │
-│   └────────────────────────────┬─────────────────────────────────────┘    │
-│                                │                                          │
-│   ┌────────────────────────────▼─────────────────────────────────────┐    │
-│   │ MMarket.sol  (EIP-712 order-matching base)                       │    │
-│   │  - lib: MMarketOperations                                        │    │
-│   └──────────────────────────────────────────────────────────────────┘    │
-└───────────────────────────────────────────────────────────────────────────┘
-                                  │
-                                  ▼
-┌───────────────────────────────────────────────────────────────────────────┐
-│ MARGIN CORE (Gamma-derived)                                               │
-│                                                                           │
-│   Controller.sol  ──── forwards actions ───►  ControllerLogic.sol         │
-│      (entry, reentrancy,                       (mutating logic;           │
-│       authorization)                            handle* helpers gated     │
-│                                                 by onlyController)        │
-│            │                                                              │
-│            │ reads/writes via AddressBookInterface                        │
-│            ▼                                                              │
-│   ┌──────────────┐  ┌──────────────┐  ┌──────────────────┐                │
-│   │ MarginPool   │  │ Margin       │  │ Whitelist        │                │
-│   │ (custody)    │  │ Calculator   │  │ (products, etc.) │                │
-│   └──────────────┘  └──────┬───────┘  └──────────────────┘                │
-│                            │                                              │
-│                            ▼                                              │
-│                     ┌──────────────┐         ┌────────────────────────┐   │
-│                     │ Oracle       │ ◄────── │ ManualPricer           │   │
-│                     │ (price hub)  │         │ (impl of               │   │
-│                     └──────────────┘         │  EnhancedPricer iface) │   │
-│                                              └────────────────────────┘   │
-│                                                                           │
-│   ┌──────────────────────────────────────────────────────────────────┐    │
-│   │ OtokenFactory ─clones──► Otoken (ERC20 option token, 8 decimals) │    │
-│   │  (impl stored in AddressBook under OTOKEN_IMPL)                  │    │
-│   └──────────────────────────────────────────────────────────────────┘    │
-│                                                                           │
-│   libs: Actions, MarginVault, FixedPointInt256, Parser                    │
-└───────────────────────────────────────────────────────────────────────────┘
-                                  │
-                                  ▼
-┌───────────────────────────────────────────────────────────────────────────┐
-│ REGISTRY                                                                  │
-│                                                                           │
-│   AddressBook.sol  (UUPS, owner-controlled)                               │
-│     keys: OTOKEN_IMPL, OTOKEN_FACTORY, WHITELIST, CONTROLLER,             │
-│           MARGIN_POOL, MARGIN_CALCULATOR, CONTROLLER_LOGIC, ORACLE        │
-│                                                                           │
-│   Every core contract initializes with an AddressBook and resolves        │
-│   its peers through it.                                                   │
-└───────────────────────────────────────────────────────────────────────────┘</code></pre>
+<p>The contract topology is summarized in a <a href="nice_diagram.html">separate diagram</a>. The periphery layer sits on top of an execution gateway; the gateway sits on top of a Gamma-derived margin core; and a small registry contract (<code>AddressBook</code>) lets every core contract resolve its peers at runtime, so upgrades and redeployments do not require rewiring.</p>
 
 <h2>5. Access Control</h2>
 
